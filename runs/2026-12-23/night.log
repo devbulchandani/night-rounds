@@ -105,3 +105,6 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T10:49:41.827Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T10:51:11.831Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T10:52:41.834Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T10:54:11.842Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T10:55:41.865Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T10:57:11.888Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)

@@ -1,23 +1,35 @@
 {
-  "id": "workflow_checkpoint_25c068ec-ebef-480a-bf17-aa9a96bcdae4",
-  "phase": "after_superstep",
-  "superstep": 1,
-  "createdAt": "2026-12-23T12:25:12.896Z",
+  "id": "workflow_checkpoint_8e798082-c7db-4add-8ebb-d195ce0003ca",
+  "phase": "finished",
+  "superstep": 6,
+  "createdAt": "2026-12-23T12:25:27.215Z",
   "completedNodeIds": [
     "input",
-    "preflight"
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "scheduledNodeIds": [
     "input",
-    "preflight"
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "matchedEdgeIds": [
     "input-preflight",
-    "preflight-fix"
+    "preflight-fix",
+    "fix-open-pr",
+    "open-pr-await-checks",
+    "await-checks-verdict",
+    "verdict-final"
   ],
-  "nextNodeIds": [
-    "fix"
-  ],
+  "nextNodeIds": [],
   "state": {
     "input": {
       "issueKey": "AaKiMaq9LMAUlUmG7C88",
@@ -40,6 +52,73 @@
         "metadata": {
           "durationMs": 1655
         }
+      },
+      "fix": {
+        "id": "tool_call_773bb9bc-34f6-4c14-9a87-4c73559157bb",
+        "name": "fix",
+        "ok": true,
+        "content": {
+          "ok": false,
+          "changed": true,
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C88",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C88",
+          "fixOk": false,
+          "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+        },
+        "metadata": {
+          "durationMs": 14304
+        }
+      },
+      "open_pr": {
+        "id": "tool_call_fb515031-046c-4a7f-86ae-30210110cd9e",
+        "name": "open_pr",
+        "ok": true,
+        "content": {
+          "pr": 0,
+          "url": "",
+          "skipped": true,
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+          "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+        },
+        "metadata": {
+          "durationMs": 0
+        }
+      },
+      "await_checks": {
+        "id": "tool_call_2fe6602c-ea84-4610-a388-ba6229cad603",
+        "name": "await_checks",
+        "ok": true,
+        "content": {
+          "checksOk": false,
+          "gateOk": false,
+          "gateStatus": "SKIPPED",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+          "pr": 0,
+          "skipped": true,
+          "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+        },
+        "metadata": {
+          "durationMs": 0
+        }
+      },
+      "verdict": {
+        "id": "tool_call_1af3eca9-7033-47a9-9810-37676ff24b8a",
+        "name": "verdict",
+        "ok": true,
+        "content": {
+          "merged": false,
+          "status": "pending",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+        },
+        "metadata": {
+          "durationMs": 1
+        }
+      },
+      "final": {
+        "merged": false,
+        "status": "pending",
+        "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
       }
     },
     "steps": [
@@ -95,6 +174,242 @@
           "metadata": {
             "durationMs": 1655
           }
+        }
+      },
+      {
+        "nodeId": "fix",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T12:25:12.896Z",
+        "endedAt": "2026-12-23T12:25:27.200Z",
+        "input": {
+          "id": "tool_call_fda81e72-0082-4b27-b308-b0b9a3a2f180",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C88",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C88",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C88"
+          },
+          "metadata": {
+            "durationMs": 1655
+          }
+        },
+        "output": {
+          "id": "tool_call_773bb9bc-34f6-4c14-9a87-4c73559157bb",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "changed": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C88",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C88",
+            "fixOk": false,
+            "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 14304
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_773bb9bc-34f6-4c14-9a87-4c73559157bb",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "changed": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C88",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C88",
+            "fixOk": false,
+            "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 14304
+          }
+        }
+      },
+      {
+        "nodeId": "open_pr",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-23T12:25:27.201Z",
+        "endedAt": "2026-12-23T12:25:27.202Z",
+        "input": {
+          "id": "tool_call_773bb9bc-34f6-4c14-9a87-4c73559157bb",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "changed": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C88",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C88",
+            "fixOk": false,
+            "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 14304
+          }
+        },
+        "output": {
+          "id": "tool_call_fb515031-046c-4a7f-86ae-30210110cd9e",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_fb515031-046c-4a7f-86ae-30210110cd9e",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        }
+      },
+      {
+        "nodeId": "await_checks",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T12:25:27.207Z",
+        "endedAt": "2026-12-23T12:25:27.209Z",
+        "input": {
+          "id": "tool_call_fb515031-046c-4a7f-86ae-30210110cd9e",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "output": {
+          "id": "tool_call_2fe6602c-ea84-4610-a388-ba6229cad603",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_2fe6602c-ea84-4610-a388-ba6229cad603",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        }
+      },
+      {
+        "nodeId": "verdict",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T12:25:27.213Z",
+        "endedAt": "2026-12-23T12:25:27.214Z",
+        "input": {
+          "id": "tool_call_2fe6602c-ea84-4610-a388-ba6229cad603",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "output": {
+          "id": "tool_call_1af3eca9-7033-47a9-9810-37676ff24b8a",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_1af3eca9-7033-47a9-9810-37676ff24b8a",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T12:25:27.214Z",
+        "endedAt": "2026-12-23T12:25:27.214Z",
+        "input": {
+          "merged": false,
+          "status": "pending",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
+        },
+        "output": {
+          "merged": false,
+          "status": "pending",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_72425818949853b8\ntool: read_slice, src/numbers.ts\ntool: apply_patch, src/numbers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_72425818949853b8`\n"
         }
       }
     ]

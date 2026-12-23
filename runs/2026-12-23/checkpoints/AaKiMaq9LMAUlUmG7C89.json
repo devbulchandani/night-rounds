@@ -1,0 +1,418 @@
+{
+  "id": "workflow_checkpoint_4469f439-7ad6-4df0-b45a-ce0a97da1046",
+  "phase": "finished",
+  "superstep": 6,
+  "createdAt": "2026-12-23T12:27:28.109Z",
+  "completedNodeIds": [
+    "input",
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
+  ],
+  "matchedEdgeIds": [
+    "input-preflight",
+    "preflight-fix",
+    "fix-open-pr",
+    "open-pr-await-checks",
+    "await-checks-verdict",
+    "verdict-final"
+  ],
+  "nextNodeIds": [],
+  "state": {
+    "input": {
+      "issueKey": "AaKiMaq9LMAUlUmG7C89",
+      "attempt": 1
+    },
+    "nodes": {
+      "input": {
+        "issueKey": "AaKiMaq9LMAUlUmG7C89",
+        "attempt": 1
+      },
+      "preflight": {
+        "id": "tool_call_d5728e86-10a5-4adc-9c22-db94cf2b739d",
+        "name": "preflight",
+        "ok": true,
+        "content": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C89",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89"
+        },
+        "metadata": {
+          "durationMs": 1122
+        }
+      },
+      "fix": {
+        "id": "tool_call_5eae07c2-3813-4a95-84b8-e124ec21f4e2",
+        "name": "fix",
+        "ok": true,
+        "content": {
+          "ok": true,
+          "changed": true,
+          "reason": "tirion",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89",
+          "fixOk": true,
+          "fixReason": "tirion"
+        },
+        "metadata": {
+          "durationMs": 12768
+        }
+      },
+      "open_pr": {
+        "id": "tool_call_dd057be5-19fa-4e00-ab80-e578ba540688",
+        "name": "open_pr",
+        "ok": true,
+        "content": {
+          "pr": 15,
+          "url": "https://github.com/devbulchandani/night-rounds-demo-app/pull/15",
+          "skipped": false,
+          "reason": "",
+          "skipReason": ""
+        },
+        "metadata": {
+          "durationMs": 6580
+        }
+      },
+      "await_checks": {
+        "id": "tool_call_9f264c33-fbcd-4f54-a244-51dfa612f02b",
+        "name": "await_checks",
+        "ok": true,
+        "content": {
+          "checksOk": true,
+          "gateOk": true,
+          "gateStatus": "OK",
+          "reason": "ok",
+          "pr": 15,
+          "skipped": false,
+          "skipReason": ""
+        },
+        "metadata": {
+          "durationMs": 86169
+        }
+      },
+      "verdict": {
+        "id": "tool_call_03c20ee5-0c42-427d-8a6f-337c5c0c0103",
+        "name": "verdict",
+        "ok": true,
+        "content": {
+          "merged": true,
+          "status": "merged",
+          "reason": "merged"
+        },
+        "metadata": {
+          "durationMs": 7690
+        }
+      },
+      "final": {
+        "merged": true,
+        "status": "merged",
+        "reason": "merged"
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T12:25:33.765Z",
+        "endedAt": "2026-12-23T12:25:33.765Z",
+        "input": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C89",
+          "attempt": 1
+        },
+        "output": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C89",
+          "attempt": 1
+        }
+      },
+      {
+        "nodeId": "preflight",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T12:25:33.766Z",
+        "endedAt": "2026-12-23T12:25:34.888Z",
+        "input": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C89",
+          "attempt": 1
+        },
+        "output": {
+          "id": "tool_call_d5728e86-10a5-4adc-9c22-db94cf2b739d",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C89",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89"
+          },
+          "metadata": {
+            "durationMs": 1122
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_d5728e86-10a5-4adc-9c22-db94cf2b739d",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C89",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89"
+          },
+          "metadata": {
+            "durationMs": 1122
+          }
+        }
+      },
+      {
+        "nodeId": "fix",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T12:25:34.888Z",
+        "endedAt": "2026-12-23T12:25:47.658Z",
+        "input": {
+          "id": "tool_call_d5728e86-10a5-4adc-9c22-db94cf2b739d",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C89",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89"
+          },
+          "metadata": {
+            "durationMs": 1122
+          }
+        },
+        "output": {
+          "id": "tool_call_5eae07c2-3813-4a95-84b8-e124ec21f4e2",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "tirion",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89",
+            "fixOk": true,
+            "fixReason": "tirion"
+          },
+          "metadata": {
+            "durationMs": 12768
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_5eae07c2-3813-4a95-84b8-e124ec21f4e2",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "tirion",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89",
+            "fixOk": true,
+            "fixReason": "tirion"
+          },
+          "metadata": {
+            "durationMs": 12768
+          }
+        }
+      },
+      {
+        "nodeId": "open_pr",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-23T12:25:47.658Z",
+        "endedAt": "2026-12-23T12:25:54.239Z",
+        "input": {
+          "id": "tool_call_5eae07c2-3813-4a95-84b8-e124ec21f4e2",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "tirion",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C89",
+            "fixOk": true,
+            "fixReason": "tirion"
+          },
+          "metadata": {
+            "durationMs": 12768
+          }
+        },
+        "output": {
+          "id": "tool_call_dd057be5-19fa-4e00-ab80-e578ba540688",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 15,
+            "url": "https://github.com/devbulchandani/night-rounds-demo-app/pull/15",
+            "skipped": false,
+            "reason": "",
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 6580
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_dd057be5-19fa-4e00-ab80-e578ba540688",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 15,
+            "url": "https://github.com/devbulchandani/night-rounds-demo-app/pull/15",
+            "skipped": false,
+            "reason": "",
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 6580
+          }
+        }
+      },
+      {
+        "nodeId": "await_checks",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T12:25:54.241Z",
+        "endedAt": "2026-12-23T12:27:20.412Z",
+        "input": {
+          "id": "tool_call_dd057be5-19fa-4e00-ab80-e578ba540688",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 15,
+            "url": "https://github.com/devbulchandani/night-rounds-demo-app/pull/15",
+            "skipped": false,
+            "reason": "",
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 6580
+          }
+        },
+        "output": {
+          "id": "tool_call_9f264c33-fbcd-4f54-a244-51dfa612f02b",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": true,
+            "gateOk": true,
+            "gateStatus": "OK",
+            "reason": "ok",
+            "pr": 15,
+            "skipped": false,
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 86169
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_9f264c33-fbcd-4f54-a244-51dfa612f02b",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": true,
+            "gateOk": true,
+            "gateStatus": "OK",
+            "reason": "ok",
+            "pr": 15,
+            "skipped": false,
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 86169
+          }
+        }
+      },
+      {
+        "nodeId": "verdict",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T12:27:20.414Z",
+        "endedAt": "2026-12-23T12:27:28.108Z",
+        "input": {
+          "id": "tool_call_9f264c33-fbcd-4f54-a244-51dfa612f02b",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": true,
+            "gateOk": true,
+            "gateStatus": "OK",
+            "reason": "ok",
+            "pr": 15,
+            "skipped": false,
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 86169
+          }
+        },
+        "output": {
+          "id": "tool_call_03c20ee5-0c42-427d-8a6f-337c5c0c0103",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": true,
+            "status": "merged",
+            "reason": "merged"
+          },
+          "metadata": {
+            "durationMs": 7690
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_03c20ee5-0c42-427d-8a6f-337c5c0c0103",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": true,
+            "status": "merged",
+            "reason": "merged"
+          },
+          "metadata": {
+            "durationMs": 7690
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T12:27:28.108Z",
+        "endedAt": "2026-12-23T12:27:28.108Z",
+        "input": {
+          "merged": true,
+          "status": "merged",
+          "reason": "merged"
+        },
+        "output": {
+          "merged": true,
+          "status": "merged",
+          "reason": "merged"
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "5ef07f493b243c20c498c44843f5f9e31511a5008c9dbc72a1e9a3e54cdda89b"
+}

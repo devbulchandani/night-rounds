@@ -225,3 +225,37 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 [2026-12-23T12:25:11.241Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C88 branch night-rounds/AaKiMaq9LMAUlUmG7C88
 [2026-12-23T12:25:12.895Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C88
 [2026-12-23T12:25:12.904Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C88 attempt 1
+[2026-12-23T12:25:27.200Z] [INFO] [Fixer→Gatekeeper] Tirion failed for AaKiMaq9LMAUlUmG7C88: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_72425818949853b8
+tool: read_slice, src/numbers.ts
+tool: apply_patch, src/numbers.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_72425818949853b8`
+
+[2026-12-23T12:25:27.202Z] [INFO] [Gatekeeper] skipping PR for AaKiMaq9LMAUlUmG7C88: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_72425818949853b8
+tool: read_slice, src/numbers.ts
+tool: apply_patch, src/numbers.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 11s, 2 tool calls, 1 file, gemini-2.5-flash, 24,314 input and 103 output tokens, $0.01, session sess_72425818949853b8
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_72425818949853b8`
+
+[2026-12-23T12:25:27.216Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C88 ok=true status=succeeded resumed=false
+[2026-12-23T12:25:29.255Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C88 typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:67 — Replacing global `isFinite` with `Number.isFinite` is a straightforward and safe refactoring. (agent)
+[2026-12-23T12:25:29.265Z] [INFO] [Resume] AaKiMaq9LMAUlUmG7C88 continues after "final" (finished steps not repeated)
+[2026-12-23T12:25:29.277Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C88 ok=true status=succeeded resumed=true
+[2026-12-23T12:25:29.278Z] [WARN] [Workflow] AaKiMaq9LMAUlUmG7C88 failed: workflow failed
+[2026-12-23T12:25:33.763Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C89 typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:74 — Replacing global `parseFloat` with `Number.parseFloat` is a safe and direct refactoring. (agent)
+[2026-12-23T12:25:33.766Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C89 branch night-rounds/AaKiMaq9LMAUlUmG7C89
+[2026-12-23T12:25:34.888Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C89
+[2026-12-23T12:25:34.897Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C89 attempt 1
+[2026-12-23T12:25:47.657Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C89: tirion
+[2026-12-23T12:25:54.237Z] [INFO] [Gatekeeper] PR #15 opened
+[2026-12-23T12:27:20.409Z] [INFO] [Gatekeeper] PR #15 checks green []; Sonar gate OK
+[2026-12-23T12:27:28.107Z] [INFO] [Gatekeeper] PR #15 MERGED
+[2026-12-23T12:27:28.109Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C89 ok=true status=succeeded resumed=false
+[2026-12-23T12:27:28.109Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T12:28:58.120Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)

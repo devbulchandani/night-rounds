@@ -417,3 +417,14 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T14:19:45.790Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T14:21:15.797Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T14:22:45.805Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:24:15.810Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:25:45.817Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:27:25.775Z] [INFO] [Scout→Fixer] chose AaKiMarALMAUlUmG7C9B typescript:S7773 in devbulchandani_night-rounds-demo-app:src/cli-helpers.ts:5 — Straightforward global function replacement with Number method with lowest attempt count. (agent)
+[2026-12-23T14:27:25.788Z] [INFO] [Resume] AaKiMarALMAUlUmG7C9B continues after "final" (finished steps not repeated)
+[2026-12-23T14:27:25.792Z] [INFO] [Workflow] AaKiMarALMAUlUmG7C9B ok=true status=succeeded resumed=true
+[2026-12-23T14:27:25.793Z] [WARN] [Workflow] AaKiMarALMAUlUmG7C9B failed: workflow failed
+[2026-12-23T14:27:29.415Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C9A typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:78 — Safer type-safe check using Number.isFinite. (agent)
+[2026-12-23T14:27:29.418Z] [INFO] [Resume] AaKiMaq9LMAUlUmG7C9A continues after "final" (finished steps not repeated)
+[2026-12-23T14:27:29.419Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C9A ok=true status=succeeded resumed=true
+[2026-12-23T14:27:29.420Z] [WARN] [Workflow] AaKiMaq9LMAUlUmG7C9A failed: workflow failed
+[2026-12-23T14:27:29.773Z] [INFO] [Patrol] heartbeat — no eligible issues

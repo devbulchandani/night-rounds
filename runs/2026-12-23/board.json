@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T14:04:45.629Z",
+  "updatedAt": "2026-12-23T14:27:29.419Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -10,10 +10,10 @@
       "line": 5,
       "message": "Prefer `Number.isNaN` over `isNaN`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 1,
-      "updatedAt": "2026-12-23T14:02:55.397Z",
-      "lastFailure": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_d0926568ad350bdb\ntool: read_slice, src/cli-helpers.ts\ntool: apply_patch, src/cli-helpers.ts\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 9s, 2 tool calls, 1 file, gemini-2.5-flash, 24,042 input and 118 output tokens, $0.01, session sess_d0926568ad350bdb\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_d0926568ad350bdb`\n"
+      "status": "needs_human",
+      "attempts": 2,
+      "updatedAt": "2026-12-23T14:27:25.792Z",
+      "lastFailure": "workflow failed"
     },
     "AaKiMarALMAUlUmG7C9C": {
       "key": "AaKiMarALMAUlUmG7C9C",
@@ -331,10 +331,10 @@
       "line": 78,
       "message": "Prefer `Number.isFinite` over `isFinite`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 1,
-      "updatedAt": "2026-12-23T12:51:55.001Z",
-      "lastFailure": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+      "status": "needs_human",
+      "attempts": 2,
+      "updatedAt": "2026-12-23T14:27:29.419Z",
+      "lastFailure": "workflow failed"
     },
     "AaKiMaqXLMAUlUmG7C8h": {
       "key": "AaKiMaqXLMAUlUmG7C8h",

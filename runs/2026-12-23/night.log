@@ -363,3 +363,6 @@ error: Couldn't reach the provider after retrying: error sending request for url
 [2026-12-23T13:44:38.581Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T13:46:08.594Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T13:47:38.603Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:49:08.652Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:50:38.699Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:52:08.720Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)

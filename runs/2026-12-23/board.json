@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T14:02:57.176Z",
+  "updatedAt": "2026-12-23T14:04:45.629Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -22,9 +22,11 @@
       "line": 5,
       "message": "Prefer `Number.isFinite` over `isFinite`.",
       "severity": "MINOR",
-      "status": "in_flight",
+      "status": "merged",
       "attempts": 1,
-      "updatedAt": "2026-12-23T14:02:57.176Z"
+      "updatedAt": "2026-12-23T14:04:45.629Z",
+      "mergedAt": "2026-12-23T14:04:45.629Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C8n": {
       "key": "AaKiMaq9LMAUlUmG7C8n",

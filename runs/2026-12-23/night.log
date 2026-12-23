@@ -397,3 +397,13 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T14:02:55.398Z] [INFO] [Workflow] AaKiMarALMAUlUmG7C9B ok=true status=succeeded resumed=false
 [2026-12-23T14:02:57.177Z] [INFO] [Scout→Fixer] chose AaKiMarALMAUlUmG7C9C typescript:S7773 in devbulchandani_night-rounds-demo-app:src/cli-helpers.ts:5 — deterministic top pick (fallback)
 [2026-12-23T14:02:57.179Z] [INFO] [Fixer/Preflight] issue AaKiMarALMAUlUmG7C9C branch night-rounds/AaKiMarALMAUlUmG7C9C
+[2026-12-23T14:02:58.066Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMarALMAUlUmG7C9C
+[2026-12-23T14:02:58.077Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMarALMAUlUmG7C9C attempt 1
+[2026-12-23T14:03:10.789Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMarALMAUlUmG7C9C: tirion
+[2026-12-23T14:03:17.094Z] [INFO] [Gatekeeper] PR #20 opened
+[2026-12-23T14:04:40.759Z] [INFO] [Gatekeeper] PR #20 checks green []; Sonar gate OK
+[2026-12-23T14:04:45.684Z] [INFO] [Gatekeeper] PR #20 MERGED
+[2026-12-23T14:04:45.687Z] [INFO] [Workflow] AaKiMarALMAUlUmG7C9C ok=true status=succeeded resumed=false
+[2026-12-23T14:04:45.687Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:06:15.709Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:07:45.716Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)

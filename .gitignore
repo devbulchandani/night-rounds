@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+.worktrees/
+worktrees/
+*.log.tmp
+.DS_Store

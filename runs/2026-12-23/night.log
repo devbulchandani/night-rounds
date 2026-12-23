@@ -503,3 +503,8 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T15:41:37.986Z] [INFO] [Patrol] heartbeat — no eligible issues
 [2026-12-23T15:42:38.786Z] [INFO] [Patrol] heartbeat — no eligible issues
 [2026-12-23T15:43:39.909Z] [INFO] [Patrol] heartbeat — no eligible issues
+[2026-12-23T15:44:40.862Z] [INFO] [Patrol] heartbeat — no eligible issues
+[2026-12-23T15:45:41.473Z] [INFO] [Patrol] heartbeat — no eligible issues
+[2026-12-23T15:46:41.499Z] [ERROR] sonar fetch failed
+[2026-12-23T15:47:41.512Z] [ERROR] sonar fetch failed
+[2026-12-23T15:48:41.527Z] [ERROR] sonar fetch failed

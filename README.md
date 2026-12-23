@@ -86,7 +86,7 @@ inputStep → toolStep('preflight') → toolStep('fix') → toolStep('open_pr') 
 
 Generated deterministically from board state combined with Scribe LLM prose:
 - **Sections**: Header / Duration / Target / Gate, Shipped, Tried not shipped, Skipped on purpose, Needs you, Night vitals (restarts, activity, resumes), What the crew learned.
-- **Regeneration**: Automatically regenerated without LLM after each processed issue, and with Scribe prose included at clean stop.
+- **Regeneration**: Reports are written at clean stop with Scribe prose, and can be rebuilt from the saved ledger with `scripts/rebuild-report.mts <night>` (the final live report was regenerated this way using the latest renderer). Early previews used a deterministic renderer without Scribe prose.
 - **Format**: Self-contained standalone HTML with inline CSS and safe HTML escaping. Prose never modifies core numbers.
 
 ---
@@ -136,8 +136,8 @@ Generated deterministically from board state combined with Scribe LLM prose:
 
 ## Tests & Quality Gate
 
-- **Test Suite**: `npm test` passes **84 tests across 13 test files**.
-- **Test Coverage**: `npm run test:coverage` achieves **92.15% statement and line coverage** locally.
+- **Test Suite**: `npm test` passes **87 tests across 13 test files**.
+- **Test Coverage**: `npm run test:coverage` achieves **92.24% statement and line coverage** locally.
 - **Type Safety**: `npx tsc --noEmit` compiles cleanly with zero errors.
 - **SonarQube Quality Gate**: Default **Sonar way** quality gate on product `main` is **Passed** with **85.9% new-code coverage**, reliability/security/maintainability rated A, 0% duplication, and 100% security hotspots reviewed (quality profile and gates are never modified by the tool).
 - **Test Scope**: Unit and integration tests cover Scout selection and fallback logic, all five step closures, workflow execution with checkpointing and resume after thrown steps, shift heartbeat/once/resume/rate-cap execution paths, API parsing (GitHub, SonarQube, Tirion), and report escaping. Local tests require zero network access or external secrets.
@@ -146,13 +146,13 @@ Generated deterministically from board state combined with Scribe LLM prose:
 
 ## Evidence & Current Status
 
-- **Live Shift Status**: As of 2026-12-23 ~16:07 IST, live shift `NIGHT_ID=2026-12-23` is running (started 15:46 IST, configured with `RUN_UNTIL=22:15 IST`; supervised by `scripts/shift.sh`).
-- **Artifacts**: `runs/2026-12-23/` contains live board state, activity logs, event streams, checkpoints, Tirion diagnostic outputs, and Morning Rounds reports.
-- **Backups**: Evidence snapshots are pushed every 5 minutes to branch `run-logs-2026-12-23` via `scripts/log-backup.sh`.
-- **CI Status**: Product repository `main` quality gate is green.
-- **Historical Dry Runs**: `runs/dryrun2/` successfully merged PR #1 end-to-end.
-- **Pull-the-plug test (real)**: 2026-12-23 16:10:53 IST, `NIGHT_ID=plugtest ./scripts/plug-test.sh` SIGKILLed the shift process (pid 46733) while PR #7 was waiting on checks. The supervisor restarted a new process (pid 47966) at 16:10:58, log line `[Resume] AaKiMaq9LMAUlUmG7C8p continues after "open_pr" (finished steps not repeated)`, then PR #7 passed checks + Sonar gate and merged at 16:11:09 with no duplicate PR. Evidence: `runs/plugtest/night.log`. The 6-hour live shift ran in a separate night id and target clone and was unaffected.
-- **Note on Counts**: For live metrics and issue counts, refer to `MORNING.md` in the current run directory. Pull-the-plug resilience verification log line `[Resume] …` confirms finished steps were successfully skipped upon restart. `runs/plugtest/` is committed with the pull-the-plug evidence, and `runs/2026-12-23/` is refreshed live (final Morning report lands at stop, 22:15 IST).
+- **Live Shift — completed**: `NIGHT_ID=2026-12-23` ran unattended from 2026-12-23 15:46:07 IST to a clean stop at 22:15:46 IST (**6h 29m**, 565 log lines, 283 events, 1 process start → 0 restarts). Final board/report: **22 issues picked, 16 PRs merged, 3 needs_human, 6 tried-but-not-shipped, 1 skipped on purpose (`typescript:S2245`), resumes 0, longest idle gap 4752s** (rate-cap and post-work heartbeats). Final artifacts: `runs/2026-12-23/` (board, events, night.log, 22 checkpoints, raw Tirion outputs, `MORNING.md`, `morning-report.html`), committed to main at `8583f22` and `run-logs-2026-12-23`.
+- **Work-site outcome**: the demo repo started with 41 `typescript:S7773` findings + 1 `typescript:S2245` vulnerability; it ended with 3 open issues: 2 `S7773` left at max attempts / `needs_human` after re-attempts hit the honest stale-checkpoint retry limit (`[Resume] … continues after "final"` then `workflow failed`), plus the 1 out-of-policy `S2245` never touched. **39 `S7773` findings are now CLOSED/FIXED**. The live shift merged 16 PRs (`#2,#3,#4,#6,#9–#20`); with the dry-run PR `#1` and plug-test PR `#7`, 18 PRs merged in the work-site repo overall. Several merged PRs corrected more than the one tracked occurrence, which closed additional board entries: final board `pending` = 20 consists of 17 never-picked entries already closed in SonarQube (not claimed as live-shipped) + 3 attempted-once failures listed in Tried. Honest failures are in the report: 3 `workflow failed` (needs_human after retry limit), 1 `Sonar gate ERROR` (PR closed), 1 `push failed`, 1 Tirion `INVALID_ARGUMENT` provider error; transient Sonar fetch errors near the end were followed by heartbeats and did not stop the shift.
+- **Tirion**: The 16 live merges plus dry-run and plug-test merges are all recorded in the demo repo; the video uses real logs.
+- **CI Status**: latest run on main for final evidence commit `8583f22` is green (**CI run 51385829025, completed success**; Sonar way gate **Passed**, new-code coverage **85.9%**). A later docs-only README commit follows and is expected green.
+- **Six-hour proof**: The log/night records span 6h 29m (15:46:07 → 22:15:46 IST) and the run was unattended; rate-cap idling + heartbeats are part of the log.
+- **Pull-the-plug**: 2026-12-23 16:10:53 IST, `NIGHT_ID=plugtest ./scripts/plug-test.sh` SIGKILLed the shift process (pid 46733) while PR #7 was waiting on checks. The supervisor restarted a new process (pid 47966) at 16:10:58, log line `[Resume] AaKiMaq9LMAUlUmG7C8p continues after "open_pr" (finished steps not repeated)`, then PR #7 passed checks + Sonar gate and merged at 16:11:09 with no duplicate PR. Evidence: `runs/plugtest/night.log`. The 6-hour live shift ran in a separate night id and target clone and was unaffected.
+- **Note on Counts**: For live metrics and issue counts, refer to `runs/2026-12-23/MORNING.md` (regenerated with the current renderer from the saved ledger). Final live span 6h29m; final gate OK; details above.
 
 ---
 

@@ -34,11 +34,11 @@ describe('git.test.ts', () => {
     await run('git', ['config', 'user.email', 'test@example.com'], { cwd: repoDir });
     fs.writeFileSync(path.join(repoDir, 'file.txt'), 'content');
     await run('git', ['add', 'file.txt'], { cwd: repoDir });
-    await run('git', ['commit', '-m', 'initial'], { cwd: repoDir });
+    expect((await run('git', ['commit', '-m', 'initial'], { cwd: repoDir })).code).toBe(0);
 
-    await run('git', ['init', '--bare'], { cwd: originDir });
+    await run('git', ['init', '--bare', '-b', 'main'], { cwd: originDir });
     await run('git', ['remote', 'add', 'origin', originDir], { cwd: repoDir });
-    await run('git', ['push', '-u', 'origin', 'main'], { cwd: repoDir });
+    expect((await run('git', ['push', '-u', 'origin', 'main'], { cwd: repoDir })).code).toBe(0);
 
     expect((await gitFetchMain(repoDir)).code).toBe(0);
 
@@ -82,14 +82,16 @@ describe('git.test.ts', () => {
     await run('git', ['config', 'user.email', 't@e.com'], { cwd: targetDir });
     fs.writeFileSync(path.join(targetDir, 'file.txt'), 'base');
     await run('git', ['add', 'file.txt'], { cwd: targetDir });
-    await run('git', ['commit', '-m', 'init'], { cwd: targetDir });
-    await run('git', ['push', 'origin', 'main'], { cwd: targetDir });
+    expect((await run('git', ['commit', '-m', 'init'], { cwd: targetDir })).code).toBe(0);
+    expect((await run('git', ['push', 'origin', 'main'], { cwd: targetDir })).code).toBe(0);
 
     // Second clone to push a new commit
     await run('git', ['clone', originDir, secondClone]);
+    await run('git', ['config', 'user.name', 'Test'], { cwd: secondClone });
+    await run('git', ['config', 'user.email', 't@e.com'], { cwd: secondClone });
     fs.writeFileSync(path.join(secondClone, 'file.txt'), 'new');
-    await run('git', ['commit', '-am', 'new'], { cwd: secondClone });
-    await run('git', ['push', 'origin', 'main'], { cwd: secondClone });
+    expect((await run('git', ['commit', '-am', 'new'], { cwd: secondClone })).code).toBe(0);
+    expect((await run('git', ['push', 'origin', 'main'], { cwd: secondClone })).code).toBe(0);
 
     // Call ensureTargetClone
     const { ensureTargetClone } = await import('../src/git.js');
@@ -119,8 +121,16 @@ describe('git.test.ts', () => {
     const targetDir2 = path.join(root, 'target2');
     const origin2 = path.join(root, 'origin2');
     fs.mkdirSync(origin2);
-    await run('git', ['init', '--bare'], { cwd: origin2 });
+    await run('git', ['init', '--bare', '-b', 'main'], { cwd: origin2 });
     await run('git', ['clone', origin2, targetDir2]);
+    
+    // Create commit so reset path is hit
+    await run('git', ['config', 'user.name', 'Test'], { cwd: targetDir2 });
+    await run('git', ['config', 'user.email', 't@e.com'], { cwd: targetDir2 });
+    fs.writeFileSync(path.join(targetDir2, 'file.txt'), 'init');
+    await run('git', ['add', 'file.txt'], { cwd: targetDir2 });
+    await run('git', ['commit', '-m', 'init'], { cwd: targetDir2 });
+    await run('git', ['push', 'origin', 'main'], { cwd: targetDir2 });
     
     // Create lock
     const lockFile = path.join(targetDir2, '.git', 'index.lock');
@@ -150,7 +160,11 @@ describe('git.test.ts', () => {
       expect(res.ok).toBe(false);
       expect(log).toHaveBeenCalledWith(expect.stringContaining('Cloning https://github.com/o/r.git'));
     } finally {
-      process.env.GIT_CONFIG_GLOBAL = originalConfig;
+      if (originalConfig === undefined) {
+        delete process.env.GIT_CONFIG_GLOBAL;
+      } else {
+        process.env.GIT_CONFIG_GLOBAL = originalConfig;
+      }
     }
   });
 
@@ -160,13 +174,16 @@ describe('git.test.ts', () => {
     fs.mkdirSync(repoDir);
     fs.mkdirSync(originDir);
     await run('git', ['init', '-b', 'main'], { cwd: repoDir });
-    await run('git', ['init', '--bare'], { cwd: originDir });
+    await run('git', ['config', 'user.name', 'Test'], { cwd: repoDir });
+    await run('git', ['config', 'user.email', 't@e.com'], { cwd: repoDir });
+    await run('git', ['init', '--bare', '-b', 'main'], { cwd: originDir });
     await run('git', ['remote', 'add', 'origin', originDir], { cwd: repoDir });
     
     // Create remote branch
     const branch = 'remote-only-branch';
-    await run('git', ['commit', '--allow-empty', '-m', 'remote'], { cwd: repoDir });
-    await run('git', ['push', 'origin', `HEAD:${branch}`], { cwd: repoDir });
+    expect((await run('git', ['commit', '--allow-empty', '-m', 'remote'], { cwd: repoDir })).code).toBe(0);
+    expect((await run('git', ['push', 'origin', `HEAD:${branch}`], { cwd: repoDir })).code).toBe(0);
+    expect((await run('git', ['push', 'origin', 'main'], { cwd: repoDir })).code).toBe(0);
     
     // (a) remote-only
     const { ensureWorktree } = await import('../src/git.js');

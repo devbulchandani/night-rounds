@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T11:39:21.633Z",
+  "updatedAt": "2026-12-23T12:25:11.236Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -218,9 +218,11 @@
       "line": 49,
       "message": "Prefer `Number.isNaN` over `isNaN`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "merged",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T12:23:03.271Z",
+      "mergedAt": "2026-12-23T12:23:03.271Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C84": {
       "key": "AaKiMaq9LMAUlUmG7C84",
@@ -229,9 +231,11 @@
       "line": 58,
       "message": "Prefer `Number.isFinite` over `isFinite`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "merged",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T12:25:01.877Z",
+      "mergedAt": "2026-12-23T12:25:01.877Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C85": {
       "key": "AaKiMaq9LMAUlUmG7C85",
@@ -273,9 +277,9 @@
       "line": 67,
       "message": "Prefer `Number.isFinite` over `isFinite`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "in_flight",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T12:25:11.236Z"
     },
     "AaKiMaq9LMAUlUmG7C89": {
       "key": "AaKiMaq9LMAUlUmG7C89",

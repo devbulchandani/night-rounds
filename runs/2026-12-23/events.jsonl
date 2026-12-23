@@ -128,3 +128,17 @@
 {"ts":"2026-12-23T12:16:52.059Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T12:18:22.068Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T12:19:52.073Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T12:21:27.410Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C83","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":49,"reason":"Simple, safe replacement of global isNaN with Number.isNaN.","source":"agent"}
+{"ts":"2026-12-23T12:21:30.370Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C83","branch":"night-rounds/AaKiMaq9LMAUlUmG7C83"}
+{"ts":"2026-12-23T12:21:40.847Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C83","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T12:21:50.656Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C83","pr":13,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T12:22:56.575Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C83","pr":13,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T12:23:03.325Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C83","pr":13}
+{"ts":"2026-12-23T12:23:12.987Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C84","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":58,"reason":"Replacing global `isFinite` with `Number.isFinite` is a straightforward and safe refactoring.","source":"agent"}
+{"ts":"2026-12-23T12:23:19.462Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C84","branch":"night-rounds/AaKiMaq9LMAUlUmG7C84"}
+{"ts":"2026-12-23T12:23:31.513Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C84","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T12:23:38.927Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C84","pr":14,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T12:24:56.630Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C84","pr":14,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T12:25:01.932Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C84","pr":14}
+{"ts":"2026-12-23T12:25:11.238Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C88","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":67,"reason":"Simple global to static method replacement with high safety and predictability.","source":"agent"}
+{"ts":"2026-12-23T12:25:12.895Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C88","branch":"night-rounds/AaKiMaq9LMAUlUmG7C88"}

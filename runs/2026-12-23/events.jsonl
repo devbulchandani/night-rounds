@@ -200,3 +200,17 @@
 {"ts":"2026-12-23T13:19:28.324Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T13:20:58.346Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T13:22:28.357Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T13:24:00.782Z","type":"issue_picked","key":"AaKiMaqXLMAUlUmG7C8i","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/validation.ts","line":23,"reason":"Safest type-checking modernization using Number.isFinite.","source":"agent"}
+{"ts":"2026-12-23T13:24:02.260Z","type":"workflow_preflight","key":"AaKiMaqXLMAUlUmG7C8i","branch":"night-rounds/AaKiMaqXLMAUlUmG7C8i"}
+{"ts":"2026-12-23T13:24:27.647Z","type":"tirion_result","key":"AaKiMaqXLMAUlUmG7C8i","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T13:24:33.785Z","type":"pr_opened","key":"AaKiMaqXLMAUlUmG7C8i","pr":17,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T13:25:46.163Z","type":"gate_result","key":"AaKiMaqXLMAUlUmG7C8i","pr":17,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T13:25:51.299Z","type":"issue_merged","key":"AaKiMaqXLMAUlUmG7C8i","pr":17}
+{"ts":"2026-12-23T13:25:53.086Z","type":"issue_picked","key":"AaKiMaqXLMAUlUmG7C8k","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/validation.ts","line":54,"reason":"Safest and simplest global function to static method replacement.","source":"agent"}
+{"ts":"2026-12-23T13:25:54.601Z","type":"workflow_preflight","key":"AaKiMaqXLMAUlUmG7C8k","branch":"night-rounds/AaKiMaqXLMAUlUmG7C8k"}
+{"ts":"2026-12-23T13:26:08.883Z","type":"tirion_result","key":"AaKiMaqXLMAUlUmG7C8k","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T13:26:14.959Z","type":"pr_opened","key":"AaKiMaqXLMAUlUmG7C8k","pr":18,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T13:27:29.019Z","type":"gate_result","key":"AaKiMaqXLMAUlUmG7C8k","pr":18,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T13:27:34.599Z","type":"issue_merged","key":"AaKiMaqXLMAUlUmG7C8k","pr":18}
+{"ts":"2026-12-23T13:27:37.149Z","type":"issue_picked","key":"AaKiMaqXLMAUlUmG7C8m","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/validation.ts","line":55,"reason":"Simple and safe replacement of global isFinite with Number.isFinite in validation.ts.","source":"agent"}
+{"ts":"2026-12-23T13:27:38.484Z","type":"workflow_preflight","key":"AaKiMaqXLMAUlUmG7C8m","branch":"night-rounds/AaKiMaqXLMAUlUmG7C8m"}

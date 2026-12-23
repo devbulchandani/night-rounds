@@ -1,0 +1,103 @@
+{
+  "id": "workflow_checkpoint_ad0bad28-d9cd-4082-acd9-8a1025f73e3a",
+  "phase": "after_superstep",
+  "superstep": 1,
+  "createdAt": "2026-12-23T13:27:38.484Z",
+  "completedNodeIds": [
+    "input",
+    "preflight"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "preflight"
+  ],
+  "matchedEdgeIds": [
+    "input-preflight",
+    "preflight-fix"
+  ],
+  "nextNodeIds": [
+    "fix"
+  ],
+  "state": {
+    "input": {
+      "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+      "attempt": 1
+    },
+    "nodes": {
+      "input": {
+        "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+        "attempt": 1
+      },
+      "preflight": {
+        "id": "tool_call_2df99a2d-30c5-45c3-ab89-e0a1de1b9669",
+        "name": "preflight",
+        "ok": true,
+        "content": {
+          "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaqXLMAUlUmG7C8m",
+          "branch": "night-rounds/AaKiMaqXLMAUlUmG7C8m"
+        },
+        "metadata": {
+          "durationMs": 1332
+        }
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T13:27:37.151Z",
+        "endedAt": "2026-12-23T13:27:37.151Z",
+        "input": {
+          "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+          "attempt": 1
+        },
+        "output": {
+          "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+          "attempt": 1
+        }
+      },
+      {
+        "nodeId": "preflight",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T13:27:37.151Z",
+        "endedAt": "2026-12-23T13:27:38.484Z",
+        "input": {
+          "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+          "attempt": 1
+        },
+        "output": {
+          "id": "tool_call_2df99a2d-30c5-45c3-ab89-e0a1de1b9669",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaqXLMAUlUmG7C8m",
+            "branch": "night-rounds/AaKiMaqXLMAUlUmG7C8m"
+          },
+          "metadata": {
+            "durationMs": 1332
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_2df99a2d-30c5-45c3-ab89-e0a1de1b9669",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaqXLMAUlUmG7C8m",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaqXLMAUlUmG7C8m",
+            "branch": "night-rounds/AaKiMaqXLMAUlUmG7C8m"
+          },
+          "metadata": {
+            "durationMs": 1332
+          }
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "5ef07f493b243c20c498c44843f5f9e31511a5008c9dbc72a1e9a3e54cdda89b"
+}

@@ -89,3 +89,12 @@
 {"ts":"2026-12-23T11:23:08.012Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8-","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":75,"reason":"Straightforward replacement of global isNaN with Number.isNaN.","source":"agent"}
 {"ts":"2026-12-23T11:23:09.582Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8-","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8-"}
 {"ts":"2026-12-23T11:23:20.567Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C8-","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T11:23:26.785Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C8-","pr":11,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T11:24:28.148Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8-","pr":11,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T11:24:33.363Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C8-","pr":11}
+{"ts":"2026-12-23T11:24:33.369Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:26:03.388Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:27:36.516Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C82","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":48,"reason":"Straightforward replacement of global `parseInt` with `Number.parseInt`.","source":"agent"}
+{"ts":"2026-12-23T11:27:38.816Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C82","branch":"night-rounds/AaKiMaq9LMAUlUmG7C82"}
+{"ts":"2026-12-23T11:27:50.392Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C82","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T11:27:56.498Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C82","pr":12,"reused":false,"state":"OPEN"}

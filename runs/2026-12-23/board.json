@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T11:18:14.282Z",
+  "updatedAt": "2026-12-23T11:23:08.010Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -68,9 +68,10 @@
       "line": 11,
       "message": "Prefer `Number.isNaN` over `isNaN`.",
       "severity": "MINOR",
-      "status": "in_flight",
+      "status": "pending",
       "attempts": 1,
-      "updatedAt": "2026-12-23T11:18:14.282Z"
+      "updatedAt": "2026-12-23T11:18:33.097Z",
+      "lastFailure": "push failed"
     },
     "AaKiMaq9LMAUlUmG7C8r": {
       "key": "AaKiMaq9LMAUlUmG7C8r",
@@ -79,9 +80,11 @@
       "line": 11,
       "message": "Prefer `Number.isFinite` over `isFinite`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "merged",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T11:20:09.554Z",
+      "mergedAt": "2026-12-23T11:20:09.554Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C8s": {
       "key": "AaKiMaq9LMAUlUmG7C8s",
@@ -90,9 +93,11 @@
       "line": 18,
       "message": "Prefer `Number.parseFloat` over `parseFloat`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "merged",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T11:21:35.620Z",
+      "mergedAt": "2026-12-23T11:21:35.620Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C8t": {
       "key": "AaKiMaq9LMAUlUmG7C8t",
@@ -288,9 +293,9 @@
       "line": 75,
       "message": "Prefer `Number.isNaN` over `isNaN`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "in_flight",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T11:23:08.010Z"
     },
     "AaKiMaq9LMAUlUmG7C8_": {
       "key": "AaKiMaq9LMAUlUmG7C8_",

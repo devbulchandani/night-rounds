@@ -125,3 +125,38 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T11:18:14.288Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8q branch night-rounds/AaKiMaq9LMAUlUmG7C8q
 [2026-12-23T11:18:15.794Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q
 [2026-12-23T11:18:15.802Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8q attempt 1
+[2026-12-23T11:18:31.734Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8q: tirion
+[2026-12-23T11:18:33.088Z] [WARN] [Gatekeeper] push failed for AaKiMaq9LMAUlUmG7C8q: To https://github.com/devbulchandani/night-rounds-demo-app.git
+ ! [rejected]        night-rounds/AaKiMaq9LMAUlUmG7C8q -> night-rounds/AaKiMaq9LMAUlUmG7C8q (fetch first)
+error: failed to push some refs to 'https://github.com/devbulchandani/night-rounds-demo-app.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+[2026-12-23T11:18:33.099Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8q ok=true status=succeeded resumed=false
+[2026-12-23T11:18:35.570Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8r typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:11 — Replacing global `isFinite` with `Number.isFinite` is a straightforward and safe standard refactoring. (agent)
+[2026-12-23T11:18:35.581Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8r branch night-rounds/AaKiMaq9LMAUlUmG7C8r
+[2026-12-23T11:18:36.596Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8r
+[2026-12-23T11:18:36.606Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8r attempt 1
+[2026-12-23T11:18:45.606Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8r: tirion
+[2026-12-23T11:18:51.662Z] [INFO] [Gatekeeper] PR #9 opened
+[2026-12-23T11:20:04.588Z] [INFO] [Gatekeeper] PR #9 checks green []; Sonar gate OK
+[2026-12-23T11:20:09.615Z] [INFO] [Gatekeeper] PR #9 MERGED
+[2026-12-23T11:20:09.617Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8r ok=true status=succeeded resumed=false
+[2026-12-23T11:20:11.577Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8s typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:18 — Prefer Number.parseFloat over global parseFloat for safer parsing. (agent)
+[2026-12-23T11:20:11.579Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8s branch night-rounds/AaKiMaq9LMAUlUmG7C8s
+[2026-12-23T11:20:12.976Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8s
+[2026-12-23T11:20:12.986Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8s attempt 1
+[2026-12-23T11:20:24.316Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8s: tirion
+[2026-12-23T11:20:29.971Z] [INFO] [Gatekeeper] PR #10 opened
+[2026-12-23T11:21:30.694Z] [INFO] [Gatekeeper] PR #10 checks green []; Sonar gate OK
+[2026-12-23T11:21:35.666Z] [INFO] [Gatekeeper] PR #10 MERGED
+[2026-12-23T11:21:35.670Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8s ok=true status=succeeded resumed=false
+[2026-12-23T11:21:35.671Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T11:23:08.011Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8- typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:75 — Straightforward replacement of global isNaN with Number.isNaN. (agent)
+[2026-12-23T11:23:08.016Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8- branch night-rounds/AaKiMaq9LMAUlUmG7C8-
+[2026-12-23T11:23:09.582Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8-
+[2026-12-23T11:23:09.590Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8- attempt 1
+[2026-12-23T11:23:20.565Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8-: tirion

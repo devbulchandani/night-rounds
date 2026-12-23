@@ -1,23 +1,35 @@
 {
-  "id": "workflow_checkpoint_f6d97ccb-3dd8-4654-8b20-9eb5ed92e90e",
-  "phase": "after_superstep",
-  "superstep": 1,
-  "createdAt": "2026-12-23T11:18:15.794Z",
+  "id": "workflow_checkpoint_71c855c8-5267-428f-9654-fad7bb80e3d9",
+  "phase": "finished",
+  "superstep": 6,
+  "createdAt": "2026-12-23T11:18:33.098Z",
   "completedNodeIds": [
     "input",
-    "preflight"
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "scheduledNodeIds": [
     "input",
-    "preflight"
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "matchedEdgeIds": [
     "input-preflight",
-    "preflight-fix"
+    "preflight-fix",
+    "fix-open-pr",
+    "open-pr-await-checks",
+    "await-checks-verdict",
+    "verdict-final"
   ],
-  "nextNodeIds": [
-    "fix"
-  ],
+  "nextNodeIds": [],
   "state": {
     "input": {
       "issueKey": "AaKiMaq9LMAUlUmG7C8q",
@@ -40,6 +52,73 @@
         "metadata": {
           "durationMs": 1506
         }
+      },
+      "fix": {
+        "id": "tool_call_dad94064-435c-476f-a43c-56536a4befa5",
+        "name": "fix",
+        "ok": true,
+        "content": {
+          "ok": true,
+          "changed": true,
+          "reason": "tirion",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8q",
+          "fixOk": true,
+          "fixReason": "tirion"
+        },
+        "metadata": {
+          "durationMs": 15942
+        }
+      },
+      "open_pr": {
+        "id": "tool_call_d841767b-dab3-4857-80e2-551627fa45c7",
+        "name": "open_pr",
+        "ok": true,
+        "content": {
+          "pr": 0,
+          "url": "",
+          "skipped": true,
+          "reason": "push failed",
+          "skipReason": "push failed"
+        },
+        "metadata": {
+          "durationMs": 1341
+        }
+      },
+      "await_checks": {
+        "id": "tool_call_86312cc4-f065-4d6c-9292-812fe2717842",
+        "name": "await_checks",
+        "ok": true,
+        "content": {
+          "checksOk": false,
+          "gateOk": false,
+          "gateStatus": "SKIPPED",
+          "reason": "push failed",
+          "pr": 0,
+          "skipped": true,
+          "skipReason": "push failed"
+        },
+        "metadata": {
+          "durationMs": 0
+        }
+      },
+      "verdict": {
+        "id": "tool_call_a682a8aa-32bd-44c4-ba2f-ff965fc353b7",
+        "name": "verdict",
+        "ok": true,
+        "content": {
+          "merged": false,
+          "status": "pending",
+          "reason": "push failed"
+        },
+        "metadata": {
+          "durationMs": 1
+        }
+      },
+      "final": {
+        "merged": false,
+        "status": "pending",
+        "reason": "push failed"
       }
     },
     "steps": [
@@ -95,6 +174,242 @@
           "metadata": {
             "durationMs": 1506
           }
+        }
+      },
+      {
+        "nodeId": "fix",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T11:18:15.795Z",
+        "endedAt": "2026-12-23T11:18:31.737Z",
+        "input": {
+          "id": "tool_call_950994f9-99f9-4edb-b28d-79a93569395b",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C8q",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8q"
+          },
+          "metadata": {
+            "durationMs": 1506
+          }
+        },
+        "output": {
+          "id": "tool_call_dad94064-435c-476f-a43c-56536a4befa5",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "tirion",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8q",
+            "fixOk": true,
+            "fixReason": "tirion"
+          },
+          "metadata": {
+            "durationMs": 15942
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_dad94064-435c-476f-a43c-56536a4befa5",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "tirion",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8q",
+            "fixOk": true,
+            "fixReason": "tirion"
+          },
+          "metadata": {
+            "durationMs": 15942
+          }
+        }
+      },
+      {
+        "nodeId": "open_pr",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-23T11:18:31.738Z",
+        "endedAt": "2026-12-23T11:18:33.088Z",
+        "input": {
+          "id": "tool_call_dad94064-435c-476f-a43c-56536a4befa5",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "tirion",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8q",
+            "fixOk": true,
+            "fixReason": "tirion"
+          },
+          "metadata": {
+            "durationMs": 15942
+          }
+        },
+        "output": {
+          "id": "tool_call_d841767b-dab3-4857-80e2-551627fa45c7",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "push failed",
+            "skipReason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 1341
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_d841767b-dab3-4857-80e2-551627fa45c7",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "push failed",
+            "skipReason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 1341
+          }
+        }
+      },
+      {
+        "nodeId": "await_checks",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T11:18:33.089Z",
+        "endedAt": "2026-12-23T11:18:33.089Z",
+        "input": {
+          "id": "tool_call_d841767b-dab3-4857-80e2-551627fa45c7",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "push failed",
+            "skipReason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 1341
+          }
+        },
+        "output": {
+          "id": "tool_call_86312cc4-f065-4d6c-9292-812fe2717842",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "push failed",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_86312cc4-f065-4d6c-9292-812fe2717842",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "push failed",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        }
+      },
+      {
+        "nodeId": "verdict",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T11:18:33.090Z",
+        "endedAt": "2026-12-23T11:18:33.097Z",
+        "input": {
+          "id": "tool_call_86312cc4-f065-4d6c-9292-812fe2717842",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "push failed",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "output": {
+          "id": "tool_call_a682a8aa-32bd-44c4-ba2f-ff965fc353b7",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_a682a8aa-32bd-44c4-ba2f-ff965fc353b7",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "push failed"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T11:18:33.098Z",
+        "endedAt": "2026-12-23T11:18:33.098Z",
+        "input": {
+          "merged": false,
+          "status": "pending",
+          "reason": "push failed"
+        },
+        "output": {
+          "merged": false,
+          "status": "pending",
+          "reason": "push failed"
         }
       }
     ]

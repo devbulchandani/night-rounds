@@ -369,3 +369,31 @@ error: Couldn't reach the provider after retrying: error sending request for url
 [2026-12-23T13:53:38.752Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T13:55:08.769Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T13:56:38.808Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:58:08.840Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:59:38.848Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:01:08.858Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T14:02:41.636Z] [INFO] [Scout→Fixer] chose AaKiMarALMAUlUmG7C9B typescript:S7773 in devbulchandani_night-rounds-demo-app:src/cli-helpers.ts:5 — Straightforward global function replacement with Number.isNaN with fewest attempts. (agent)
+[2026-12-23T14:02:41.641Z] [INFO] [Fixer/Preflight] issue AaKiMarALMAUlUmG7C9B branch night-rounds/AaKiMarALMAUlUmG7C9B
+[2026-12-23T14:02:43.076Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMarALMAUlUmG7C9B
+[2026-12-23T14:02:43.085Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMarALMAUlUmG7C9B attempt 1
+[2026-12-23T14:02:55.391Z] [INFO] [Fixer→Gatekeeper] Tirion failed for AaKiMarALMAUlUmG7C9B: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_d0926568ad350bdb
+tool: read_slice, src/cli-helpers.ts
+tool: apply_patch, src/cli-helpers.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 9s, 2 tool calls, 1 file, gemini-2.5-flash, 24,042 input and 118 output tokens, $0.01, session sess_d0926568ad350bdb
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_d0926568ad350bdb`
+
+[2026-12-23T14:02:55.394Z] [INFO] [Gatekeeper] skipping PR for AaKiMarALMAUlUmG7C9B: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_d0926568ad350bdb
+tool: read_slice, src/cli-helpers.ts
+tool: apply_patch, src/cli-helpers.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 9s, 2 tool calls, 1 file, gemini-2.5-flash, 24,042 input and 118 output tokens, $0.01, session sess_d0926568ad350bdb
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:apply_patch` , position 4. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_d0926568ad350bdb`
+
+[2026-12-23T14:02:55.398Z] [INFO] [Workflow] AaKiMarALMAUlUmG7C9B ok=true status=succeeded resumed=false
+[2026-12-23T14:02:57.177Z] [INFO] [Scout→Fixer] chose AaKiMarALMAUlUmG7C9C typescript:S7773 in devbulchandani_night-rounds-demo-app:src/cli-helpers.ts:5 — deterministic top pick (fallback)
+[2026-12-23T14:02:57.179Z] [INFO] [Fixer/Preflight] issue AaKiMarALMAUlUmG7C9C branch night-rounds/AaKiMarALMAUlUmG7C9C

@@ -1,0 +1,49 @@
+{
+  "id": "workflow_checkpoint_2b9275a6-0cb2-4129-8578-446079d6aa52",
+  "phase": "after_superstep",
+  "superstep": 0,
+  "createdAt": "2026-12-23T14:02:57.178Z",
+  "completedNodeIds": [
+    "input"
+  ],
+  "scheduledNodeIds": [
+    "input"
+  ],
+  "matchedEdgeIds": [
+    "input-preflight"
+  ],
+  "nextNodeIds": [
+    "preflight"
+  ],
+  "state": {
+    "input": {
+      "issueKey": "AaKiMarALMAUlUmG7C9C",
+      "attempt": 1
+    },
+    "nodes": {
+      "input": {
+        "issueKey": "AaKiMarALMAUlUmG7C9C",
+        "attempt": 1
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T14:02:57.178Z",
+        "endedAt": "2026-12-23T14:02:57.178Z",
+        "input": {
+          "issueKey": "AaKiMarALMAUlUmG7C9C",
+          "attempt": 1
+        },
+        "output": {
+          "issueKey": "AaKiMarALMAUlUmG7C9C",
+          "attempt": 1
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "5ef07f493b243c20c498c44843f5f9e31511a5008c9dbc72a1e9a3e54cdda89b"
+}

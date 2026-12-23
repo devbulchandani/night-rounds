@@ -1,29 +1,35 @@
 {
-  "id": "workflow_checkpoint_bfa667d9-86a1-40b1-901c-b3972500990a",
-  "phase": "after_superstep",
-  "superstep": 3,
-  "createdAt": "2026-12-23T11:27:56.499Z",
+  "id": "workflow_checkpoint_7c9b8450-3f24-408d-8f63-93d57b0fd396",
+  "phase": "finished",
+  "superstep": 6,
+  "createdAt": "2026-12-23T11:39:21.691Z",
   "completedNodeIds": [
     "input",
     "preflight",
     "fix",
-    "open_pr"
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "scheduledNodeIds": [
     "input",
     "preflight",
     "fix",
-    "open_pr"
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "matchedEdgeIds": [
     "input-preflight",
     "preflight-fix",
     "fix-open-pr",
-    "open-pr-await-checks"
+    "open-pr-await-checks",
+    "await-checks-verdict",
+    "verdict-final"
   ],
-  "nextNodeIds": [
-    "await_checks"
-  ],
+  "nextNodeIds": [],
   "state": {
     "input": {
       "issueKey": "AaKiMaq9LMAUlUmG7C82",
@@ -78,6 +84,41 @@
         "metadata": {
           "durationMs": 6091
         }
+      },
+      "await_checks": {
+        "id": "tool_call_70d8ee57-eeaa-4745-9071-11df56ca11c2",
+        "name": "await_checks",
+        "ok": true,
+        "content": {
+          "checksOk": true,
+          "gateOk": true,
+          "gateStatus": "OK",
+          "reason": "ok",
+          "pr": 12,
+          "skipped": false,
+          "skipReason": ""
+        },
+        "metadata": {
+          "durationMs": 680425
+        }
+      },
+      "verdict": {
+        "id": "tool_call_07d949e2-ba8d-440f-b659-1da23bd019e8",
+        "name": "verdict",
+        "ok": true,
+        "content": {
+          "merged": true,
+          "status": "merged",
+          "reason": "merged"
+        },
+        "metadata": {
+          "durationMs": 4755
+        }
+      },
+      "final": {
+        "merged": true,
+        "status": "merged",
+        "reason": "merged"
       }
     },
     "steps": [
@@ -243,6 +284,132 @@
           "metadata": {
             "durationMs": 6091
           }
+        }
+      },
+      {
+        "nodeId": "await_checks",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T11:27:56.500Z",
+        "endedAt": "2026-12-23T11:39:16.928Z",
+        "input": {
+          "id": "tool_call_29270238-b5c1-4614-9652-48045b172904",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 12,
+            "url": "https://github.com/devbulchandani/night-rounds-demo-app/pull/12",
+            "skipped": false,
+            "reason": "",
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 6091
+          }
+        },
+        "output": {
+          "id": "tool_call_70d8ee57-eeaa-4745-9071-11df56ca11c2",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": true,
+            "gateOk": true,
+            "gateStatus": "OK",
+            "reason": "ok",
+            "pr": 12,
+            "skipped": false,
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 680425
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_70d8ee57-eeaa-4745-9071-11df56ca11c2",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": true,
+            "gateOk": true,
+            "gateStatus": "OK",
+            "reason": "ok",
+            "pr": 12,
+            "skipped": false,
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 680425
+          }
+        }
+      },
+      {
+        "nodeId": "verdict",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T11:39:16.931Z",
+        "endedAt": "2026-12-23T11:39:21.689Z",
+        "input": {
+          "id": "tool_call_70d8ee57-eeaa-4745-9071-11df56ca11c2",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": true,
+            "gateOk": true,
+            "gateStatus": "OK",
+            "reason": "ok",
+            "pr": 12,
+            "skipped": false,
+            "skipReason": ""
+          },
+          "metadata": {
+            "durationMs": 680425
+          }
+        },
+        "output": {
+          "id": "tool_call_07d949e2-ba8d-440f-b659-1da23bd019e8",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": true,
+            "status": "merged",
+            "reason": "merged"
+          },
+          "metadata": {
+            "durationMs": 4755
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_07d949e2-ba8d-440f-b659-1da23bd019e8",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": true,
+            "status": "merged",
+            "reason": "merged"
+          },
+          "metadata": {
+            "durationMs": 4755
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T11:39:21.690Z",
+        "endedAt": "2026-12-23T11:39:21.691Z",
+        "input": {
+          "merged": true,
+          "status": "merged",
+          "reason": "merged"
+        },
+        "output": {
+          "merged": true,
+          "status": "merged",
+          "reason": "merged"
         }
       }
     ]

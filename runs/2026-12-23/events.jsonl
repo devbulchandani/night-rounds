@@ -98,3 +98,6 @@
 {"ts":"2026-12-23T11:27:38.816Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C82","branch":"night-rounds/AaKiMaq9LMAUlUmG7C82"}
 {"ts":"2026-12-23T11:27:50.392Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C82","ok":true,"changed":true,"exitCode":0}
 {"ts":"2026-12-23T11:27:56.498Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C82","pr":12,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T11:39:16.925Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C82","pr":12,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T11:39:21.688Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C82","pr":12}
+{"ts":"2026-12-23T11:39:21.692Z","type":"rate_limit","count":4}

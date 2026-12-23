@@ -32,7 +32,7 @@ export function shouldStop(config: Config, nowMs: number, stopFile: string): boo
   if (fs.existsSync(stopFile)) return true;
   if (config.RUN_UNTIL) {
     const untilMs = Date.parse(config.RUN_UNTIL);
-    if (!isNaN(untilMs) && nowMs >= untilMs) return true;
+    if (!Number.isNaN(untilMs) && nowMs >= untilMs) return true;
   }
   return false;
 }
@@ -54,7 +54,7 @@ export function createIssueStepImpl(args: any): IssueStepImpl {
     async fix({ issueKey, worktree, branch }) {
       if (!worktree) throw new Error('no worktree');
       const countRes = await gitApi.run('git', ['rev-list', '--count', 'origin/main..HEAD'], { cwd: worktree });
-      if (countRes.code === 0 && parseInt(countRes.stdout.trim()) > 0) {
+      if (countRes.code === 0 && Number.parseInt(countRes.stdout.trim(), 10) > 0) {
         logger.info(`[Fixer→Tirion] reusing existing commit on ${branch}`);
         return { ok: true, changed: true, reason: 'reused', worktree, branch, fixOk: true, fixReason: 'reused' };
       }
@@ -170,7 +170,18 @@ export async function scoutNextIssue(input: { issues: SonarIssue[]; board: Board
   const shortlist = eligible.slice(0, 12);
   try {
     const res = await input.runAgentImpl({ name: 'Scout', instructions: 'You are Scout for Night Rounds. Pick the single safest, highest-value issue to auto-fix next. Prefer issues with fewer attempts. Reply with JSON only: {"issueKey":"<key>","reason":"one short sentence"}', model: input.model, tools: [] }, 'Eligible issues (JSON): ' + JSON.stringify(shortlist.map(i => ({ key: i.key, rule: i.rule, component: i.component, line: i.line, message: i.message }))));
-    const parsed = JSON.parse(res.content.match(/\{[\s\S]*\}/)?.[0] || '');
+    let parsed: any;
+    try {
+      const first = res.content.indexOf('{');
+      const last = res.content.lastIndexOf('}');
+      if (first !== -1 && last !== -1 && last > first) {
+        parsed = JSON.parse(res.content.slice(first, last + 1));
+      } else {
+        throw new Error('No braces');
+      }
+    } catch {
+      parsed = {};
+    }
     if (shortlist.some(e => e.key === parsed.issueKey)) return { issueKey: parsed.issueKey, reason: parsed.reason, source: 'agent' };
   } catch {}
   return { issueKey: shortlist[0].key, reason: 'deterministic top pick', source: 'fallback' };
@@ -228,7 +239,7 @@ export async function runShift(config: Config, deps: ShiftDeps = {}, options: { 
     
   const patrol = async () => {
         const nowMsVal = nowMs();
-        const untilMs = config.RUN_UNTIL ? Date.parse(config.RUN_UNTIL) : NaN;
+        const untilMs = config.RUN_UNTIL ? Date.parse(config.RUN_UNTIL) : Number.NaN;
         const rem = Number.isFinite(untilMs) ? Math.max(1000, untilMs - nowMsVal) : 30000;
         
         if (mergedInLastHour(board, now()) >= config.MAX_FIXES_PER_HOUR) {

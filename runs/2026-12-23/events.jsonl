@@ -179,3 +179,13 @@
 {"ts":"2026-12-23T12:54:20.435Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
 {"ts":"2026-12-23T12:55:31.016Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
 {"ts":"2026-12-23T12:56:41.602Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
+{"ts":"2026-12-23T12:58:02.335Z","type":"issue_picked","key":"AaKiMaqXLMAUlUmG7C8h","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/validation.ts","line":21,"reason":"deterministic top pick","source":"fallback"}
+{"ts":"2026-12-23T13:00:02.457Z","type":"workflow_preflight","key":"AaKiMaqXLMAUlUmG7C8h","branch":"night-rounds/AaKiMaqXLMAUlUmG7C8h"}
+{"ts":"2026-12-23T13:00:16.777Z","type":"tirion_result","key":"AaKiMaqXLMAUlUmG7C8h","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T13:00:22.723Z","type":"pr_opened","key":"AaKiMaqXLMAUlUmG7C8h","pr":16,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T13:01:22.893Z","type":"gate_result","key":"AaKiMaqXLMAUlUmG7C8h","pr":16,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T13:01:27.984Z","type":"issue_merged","key":"AaKiMaqXLMAUlUmG7C8h","pr":16}
+{"ts":"2026-12-23T13:01:27.987Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T13:02:58.013Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T13:04:28.050Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T13:05:58.105Z","type":"rate_limit","count":4}

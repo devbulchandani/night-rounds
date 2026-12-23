@@ -299,3 +299,16 @@ error: Couldn't reach the provider after retrying: error sending request for url
 [2026-12-23T12:54:20.434Z] [ERROR] sonar fetch failed
 [2026-12-23T12:55:31.014Z] [ERROR] sonar fetch failed
 [2026-12-23T12:56:41.601Z] [ERROR] sonar fetch failed
+[2026-12-23T12:58:02.334Z] [INFO] [Scout→Fixer] chose AaKiMaqXLMAUlUmG7C8h typescript:S7773 in devbulchandani_night-rounds-demo-app:src/validation.ts:21 — deterministic top pick (fallback)
+[2026-12-23T12:58:02.338Z] [INFO] [Fixer/Preflight] issue AaKiMaqXLMAUlUmG7C8h branch night-rounds/AaKiMaqXLMAUlUmG7C8h
+[2026-12-23T13:00:02.455Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaqXLMAUlUmG7C8h
+[2026-12-23T13:00:02.478Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaqXLMAUlUmG7C8h attempt 1
+[2026-12-23T13:00:16.773Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaqXLMAUlUmG7C8h: tirion
+[2026-12-23T13:00:22.723Z] [INFO] [Gatekeeper] PR #16 opened
+[2026-12-23T13:01:22.890Z] [INFO] [Gatekeeper] PR #16 checks green []; Sonar gate OK
+[2026-12-23T13:01:27.985Z] [INFO] [Gatekeeper] PR #16 MERGED
+[2026-12-23T13:01:27.987Z] [INFO] [Workflow] AaKiMaqXLMAUlUmG7C8h ok=true status=succeeded resumed=false
+[2026-12-23T13:01:27.987Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:02:58.010Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:04:28.047Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T13:05:58.101Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)

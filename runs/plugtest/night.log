@@ -1,0 +1,27 @@
+[2026-12-23T10:38:26.558Z] [INFO] [Shift] starting night plugtest pid 46733
+[2026-12-23T10:38:32.020Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8n typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:2 — Replacing global parseInt with Number.parseInt is a straightforward and safe refactoring. (agent)
+[2026-12-23T10:38:32.040Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8n branch night-rounds/AaKiMaq9LMAUlUmG7C8n
+[2026-12-23T10:38:38.121Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n
+[2026-12-23T10:38:38.137Z] [INFO] [Fixer→Tirion] reusing existing commit on night-rounds/AaKiMaq9LMAUlUmG7C8n
+[2026-12-23T10:38:38.168Z] [WARN] [Gatekeeper] no changes for AaKiMaq9LMAUlUmG7C8n
+[2026-12-23T10:38:38.172Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8n ok=true status=succeeded resumed=false
+[2026-12-23T10:38:40.859Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8p typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:10 — Replacing global `parseFloat` with `Number.parseFloat` is a safe and direct TypeScript refactoring. (agent)
+[2026-12-23T10:38:40.864Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8p branch night-rounds/AaKiMaq9LMAUlUmG7C8p
+[2026-12-23T10:38:51.814Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8p
+[2026-12-23T10:38:51.826Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8p attempt 1
+[2026-12-23T10:39:20.967Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8p: tirion
+[2026-12-23T10:39:36.095Z] [INFO] [Gatekeeper] PR #7 opened
+[2026-12-23T10:40:58.812Z] [INFO] [Shift] starting night plugtest pid 47966
+[2026-12-23T10:40:59.934Z] [INFO] [Resume] AaKiMaq9LMAUlUmG7C8p continues after "open_pr" (finished steps not repeated)
+[2026-12-23T10:41:05.030Z] [INFO] [Gatekeeper] PR #7 checks green []; Sonar gate OK
+[2026-12-23T10:41:09.840Z] [INFO] [Gatekeeper] PR #7 MERGED
+[2026-12-23T10:41:17.175Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8q typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:11 — Replacing global `isNaN` with `Number.isNaN` is a safe, straightforward code modernization. (agent)
+[2026-12-23T10:41:17.180Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8q branch night-rounds/AaKiMaq9LMAUlUmG7C8q
+[2026-12-23T10:41:20.417Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8q
+[2026-12-23T10:41:20.426Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8q attempt 1
+[2026-12-23T10:41:39.303Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8q: tirion
+[2026-12-23T10:41:58.366Z] [INFO] [Gatekeeper] PR #8 opened
+[2026-12-23T10:42:08.021Z] [INFO] [Gatekeeper] PR #8 checks failed []; Sonar gate ERROR
+[2026-12-23T10:42:16.221Z] [INFO] [Gatekeeper] PR #8 not merged for AaKiMaq9LMAUlUmG7C8q: checks timed out
+[2026-12-23T10:42:16.228Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8q ok=true status=succeeded resumed=false
+[2026-12-23T10:42:16.228Z] [INFO] [Shift] stopping

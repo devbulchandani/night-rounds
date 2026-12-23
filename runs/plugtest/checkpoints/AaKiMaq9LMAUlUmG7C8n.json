@@ -1,0 +1,418 @@
+{
+  "id": "workflow_checkpoint_a08f473a-95ac-46b6-9f4b-47c92851aa72",
+  "phase": "finished",
+  "superstep": 6,
+  "createdAt": "2026-12-23T10:38:38.172Z",
+  "completedNodeIds": [
+    "input",
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
+  ],
+  "matchedEdgeIds": [
+    "input-preflight",
+    "preflight-fix",
+    "fix-open-pr",
+    "open-pr-await-checks",
+    "await-checks-verdict",
+    "verdict-final"
+  ],
+  "nextNodeIds": [],
+  "state": {
+    "input": {
+      "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+      "attempt": 1
+    },
+    "nodes": {
+      "input": {
+        "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+        "attempt": 1
+      },
+      "preflight": {
+        "id": "tool_call_1e7aef72-1ed4-4076-a061-f26a488cf732",
+        "name": "preflight",
+        "ok": true,
+        "content": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n"
+        },
+        "metadata": {
+          "durationMs": 6082
+        }
+      },
+      "fix": {
+        "id": "tool_call_0b78cd1a-f6c8-4be5-a792-6f31f64d1064",
+        "name": "fix",
+        "ok": true,
+        "content": {
+          "ok": true,
+          "changed": true,
+          "reason": "reused",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n",
+          "fixOk": true,
+          "fixReason": "reused"
+        },
+        "metadata": {
+          "durationMs": 12
+        }
+      },
+      "open_pr": {
+        "id": "tool_call_29969efb-345f-4aec-92d0-dec85ffa9a7d",
+        "name": "open_pr",
+        "ok": true,
+        "content": {
+          "pr": 0,
+          "url": "",
+          "skipped": true,
+          "reason": "no changes to commit",
+          "skipReason": "no changes to commit"
+        },
+        "metadata": {
+          "durationMs": 30
+        }
+      },
+      "await_checks": {
+        "id": "tool_call_5bc01aa7-d79e-4f68-996a-4c8a6792d3de",
+        "name": "await_checks",
+        "ok": true,
+        "content": {
+          "checksOk": false,
+          "gateOk": false,
+          "gateStatus": "SKIPPED",
+          "reason": "no changes to commit",
+          "pr": 0,
+          "skipped": true,
+          "skipReason": "no changes to commit"
+        },
+        "metadata": {
+          "durationMs": 0
+        }
+      },
+      "verdict": {
+        "id": "tool_call_1bcdab73-310d-49f2-9395-85ac85941c39",
+        "name": "verdict",
+        "ok": true,
+        "content": {
+          "merged": false,
+          "status": "pending",
+          "reason": "no changes to commit"
+        },
+        "metadata": {
+          "durationMs": 1
+        }
+      },
+      "final": {
+        "merged": false,
+        "status": "pending",
+        "reason": "no changes to commit"
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-23T10:38:32.032Z",
+        "endedAt": "2026-12-23T10:38:32.035Z",
+        "input": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+          "attempt": 1
+        },
+        "output": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+          "attempt": 1
+        }
+      },
+      {
+        "nodeId": "preflight",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-23T10:38:32.037Z",
+        "endedAt": "2026-12-23T10:38:38.123Z",
+        "input": {
+          "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+          "attempt": 1
+        },
+        "output": {
+          "id": "tool_call_1e7aef72-1ed4-4076-a061-f26a488cf732",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n"
+          },
+          "metadata": {
+            "durationMs": 6082
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_1e7aef72-1ed4-4076-a061-f26a488cf732",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n"
+          },
+          "metadata": {
+            "durationMs": 6082
+          }
+        }
+      },
+      {
+        "nodeId": "fix",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T10:38:38.124Z",
+        "endedAt": "2026-12-23T10:38:38.137Z",
+        "input": {
+          "id": "tool_call_1e7aef72-1ed4-4076-a061-f26a488cf732",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C8n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n"
+          },
+          "metadata": {
+            "durationMs": 6082
+          }
+        },
+        "output": {
+          "id": "tool_call_0b78cd1a-f6c8-4be5-a792-6f31f64d1064",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "reused",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n",
+            "fixOk": true,
+            "fixReason": "reused"
+          },
+          "metadata": {
+            "durationMs": 12
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_0b78cd1a-f6c8-4be5-a792-6f31f64d1064",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "reused",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n",
+            "fixOk": true,
+            "fixReason": "reused"
+          },
+          "metadata": {
+            "durationMs": 12
+          }
+        }
+      },
+      {
+        "nodeId": "open_pr",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-23T10:38:38.138Z",
+        "endedAt": "2026-12-23T10:38:38.168Z",
+        "input": {
+          "id": "tool_call_0b78cd1a-f6c8-4be5-a792-6f31f64d1064",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "changed": true,
+            "reason": "reused",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app-plugtest/.worktrees/AaKiMaq9LMAUlUmG7C8n",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C8n",
+            "fixOk": true,
+            "fixReason": "reused"
+          },
+          "metadata": {
+            "durationMs": 12
+          }
+        },
+        "output": {
+          "id": "tool_call_29969efb-345f-4aec-92d0-dec85ffa9a7d",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "no changes to commit",
+            "skipReason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 30
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_29969efb-345f-4aec-92d0-dec85ffa9a7d",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "no changes to commit",
+            "skipReason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 30
+          }
+        }
+      },
+      {
+        "nodeId": "await_checks",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T10:38:38.168Z",
+        "endedAt": "2026-12-23T10:38:38.169Z",
+        "input": {
+          "id": "tool_call_29969efb-345f-4aec-92d0-dec85ffa9a7d",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "no changes to commit",
+            "skipReason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 30
+          }
+        },
+        "output": {
+          "id": "tool_call_5bc01aa7-d79e-4f68-996a-4c8a6792d3de",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "no changes to commit",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_5bc01aa7-d79e-4f68-996a-4c8a6792d3de",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "no changes to commit",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        }
+      },
+      {
+        "nodeId": "verdict",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T10:38:38.170Z",
+        "endedAt": "2026-12-23T10:38:38.171Z",
+        "input": {
+          "id": "tool_call_5bc01aa7-d79e-4f68-996a-4c8a6792d3de",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "no changes to commit",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "output": {
+          "id": "tool_call_1bcdab73-310d-49f2-9395-85ac85941c39",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_1bcdab73-310d-49f2-9395-85ac85941c39",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "no changes to commit"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T10:38:38.171Z",
+        "endedAt": "2026-12-23T10:38:38.171Z",
+        "input": {
+          "merged": false,
+          "status": "pending",
+          "reason": "no changes to commit"
+        },
+        "output": {
+          "merged": false,
+          "status": "pending",
+          "reason": "no changes to commit"
+        }
+      }
+    ]
+  },
+  "graphFingerprint": "5ef07f493b243c20c498c44843f5f9e31511a5008c9dbc72a1e9a3e54cdda89b"
+}

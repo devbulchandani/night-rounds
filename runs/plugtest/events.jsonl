@@ -1,0 +1,20 @@
+{"ts":"2026-12-23T10:38:26.557Z","type":"process.started","pid":46733,"nightId":"plugtest"}
+{"ts":"2026-12-23T10:38:32.020Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8n","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":2,"reason":"Replacing global parseInt with Number.parseInt is a straightforward and safe refactoring.","source":"agent"}
+{"ts":"2026-12-23T10:38:38.122Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8n","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8n"}
+{"ts":"2026-12-23T10:38:38.168Z","type":"workflow_fail","key":"AaKiMaq9LMAUlUmG7C8n","reason":"no changes to commit"}
+{"ts":"2026-12-23T10:38:38.170Z","type":"workflow_fail","key":"AaKiMaq9LMAUlUmG7C8n","reason":"no changes to commit"}
+{"ts":"2026-12-23T10:38:40.859Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8p","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":10,"reason":"Replacing global `parseFloat` with `Number.parseFloat` is a safe and direct TypeScript refactoring.","source":"agent"}
+{"ts":"2026-12-23T10:38:51.815Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8p","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8p"}
+{"ts":"2026-12-23T10:39:20.968Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C8p","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T10:39:36.097Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C8p","pr":7,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T10:40:58.811Z","type":"process.started","pid":47966,"nightId":"plugtest"}
+{"ts":"2026-12-23T10:40:59.927Z","type":"resume","key":"AaKiMaq9LMAUlUmG7C8p","checkpoint":"open_pr"}
+{"ts":"2026-12-23T10:41:05.031Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8p","pr":7,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T10:41:09.840Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C8p","pr":7}
+{"ts":"2026-12-23T10:41:17.176Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8q","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":11,"reason":"Replacing global `isNaN` with `Number.isNaN` is a safe, straightforward code modernization.","source":"agent"}
+{"ts":"2026-12-23T10:41:20.417Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8q","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8q"}
+{"ts":"2026-12-23T10:41:39.303Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C8q","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T10:41:58.367Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C8q","pr":8,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T10:42:08.021Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8q","pr":8,"checksOk":false,"gateOk":false,"gateStatus":"ERROR","failing":[]}
+{"ts":"2026-12-23T10:42:16.221Z","type":"pr_closed","key":"AaKiMaq9LMAUlUmG7C8q","pr":8,"reason":"checks timed out"}
+{"ts":"2026-12-23T10:42:16.228Z","type":"shift.stopped","nightId":"plugtest"}

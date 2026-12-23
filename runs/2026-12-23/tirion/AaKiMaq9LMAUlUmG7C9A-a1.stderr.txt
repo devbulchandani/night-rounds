@@ -1,0 +1,7 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_06376c0a07c8d46c
+tirion: provider retry 1, connection lost, retrying in 2s
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c
+error: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again
+  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`

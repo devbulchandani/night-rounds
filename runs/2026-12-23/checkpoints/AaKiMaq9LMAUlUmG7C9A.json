@@ -1,23 +1,35 @@
 {
-  "id": "workflow_checkpoint_47c8d29c-c191-4cd3-b507-9daf488268e2",
-  "phase": "after_superstep",
-  "superstep": 1,
-  "createdAt": "2026-12-23T12:49:20.582Z",
+  "id": "workflow_checkpoint_316b738e-805f-4c54-8905-00fbbd946d15",
+  "phase": "finished",
+  "superstep": 6,
+  "createdAt": "2026-12-23T12:51:55.011Z",
   "completedNodeIds": [
     "input",
-    "preflight"
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "scheduledNodeIds": [
     "input",
-    "preflight"
+    "preflight",
+    "fix",
+    "open_pr",
+    "await_checks",
+    "verdict",
+    "final"
   ],
   "matchedEdgeIds": [
     "input-preflight",
-    "preflight-fix"
+    "preflight-fix",
+    "fix-open-pr",
+    "open-pr-await-checks",
+    "await-checks-verdict",
+    "verdict-final"
   ],
-  "nextNodeIds": [
-    "fix"
-  ],
+  "nextNodeIds": [],
   "state": {
     "input": {
       "issueKey": "AaKiMaq9LMAUlUmG7C9A",
@@ -40,6 +52,73 @@
         "metadata": {
           "durationMs": 7190
         }
+      },
+      "fix": {
+        "id": "tool_call_d42c367a-34a3-48de-a826-c2ebdf328ccf",
+        "name": "fix",
+        "ok": true,
+        "content": {
+          "ok": false,
+          "changed": false,
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+          "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C9A",
+          "branch": "night-rounds/AaKiMaq9LMAUlUmG7C9A",
+          "fixOk": false,
+          "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+        },
+        "metadata": {
+          "durationMs": 154404
+        }
+      },
+      "open_pr": {
+        "id": "tool_call_736d789a-b997-46ab-bd8a-8491d568de10",
+        "name": "open_pr",
+        "ok": true,
+        "content": {
+          "pr": 0,
+          "url": "",
+          "skipped": true,
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+          "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+        },
+        "metadata": {
+          "durationMs": 1
+        }
+      },
+      "await_checks": {
+        "id": "tool_call_d77e418f-244a-4347-b064-1c5ed8a4cd34",
+        "name": "await_checks",
+        "ok": true,
+        "content": {
+          "checksOk": false,
+          "gateOk": false,
+          "gateStatus": "SKIPPED",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+          "pr": 0,
+          "skipped": true,
+          "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+        },
+        "metadata": {
+          "durationMs": 0
+        }
+      },
+      "verdict": {
+        "id": "tool_call_1466cb7d-f3e4-44fc-8646-4a5e799ee742",
+        "name": "verdict",
+        "ok": true,
+        "content": {
+          "merged": false,
+          "status": "pending",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+        },
+        "metadata": {
+          "durationMs": 2
+        }
+      },
+      "final": {
+        "merged": false,
+        "status": "pending",
+        "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
       }
     },
     "steps": [
@@ -95,6 +174,242 @@
           "metadata": {
             "durationMs": 7190
           }
+        }
+      },
+      {
+        "nodeId": "fix",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-23T12:49:20.582Z",
+        "endedAt": "2026-12-23T12:51:54.988Z",
+        "input": {
+          "id": "tool_call_60d956d8-d72d-4c3c-a462-f17a98a4c0c0",
+          "name": "preflight",
+          "ok": true,
+          "content": {
+            "issueKey": "AaKiMaq9LMAUlUmG7C9A",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C9A",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C9A"
+          },
+          "metadata": {
+            "durationMs": 7190
+          }
+        },
+        "output": {
+          "id": "tool_call_d42c367a-34a3-48de-a826-c2ebdf328ccf",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "changed": false,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C9A",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C9A",
+            "fixOk": false,
+            "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 154404
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_d42c367a-34a3-48de-a826-c2ebdf328ccf",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "changed": false,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C9A",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C9A",
+            "fixOk": false,
+            "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 154404
+          }
+        }
+      },
+      {
+        "nodeId": "open_pr",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-23T12:51:54.989Z",
+        "endedAt": "2026-12-23T12:51:54.998Z",
+        "input": {
+          "id": "tool_call_d42c367a-34a3-48de-a826-c2ebdf328ccf",
+          "name": "fix",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "changed": false,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "worktree": "/Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C9A",
+            "branch": "night-rounds/AaKiMaq9LMAUlUmG7C9A",
+            "fixOk": false,
+            "fixReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 154404
+          }
+        },
+        "output": {
+          "id": "tool_call_736d789a-b997-46ab-bd8a-8491d568de10",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_736d789a-b997-46ab-bd8a-8491d568de10",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      {
+        "nodeId": "await_checks",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-23T12:51:54.998Z",
+        "endedAt": "2026-12-23T12:51:54.998Z",
+        "input": {
+          "id": "tool_call_736d789a-b997-46ab-bd8a-8491d568de10",
+          "name": "open_pr",
+          "ok": true,
+          "content": {
+            "pr": 0,
+            "url": "",
+            "skipped": true,
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "output": {
+          "id": "tool_call_d77e418f-244a-4347-b064-1c5ed8a4cd34",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_d77e418f-244a-4347-b064-1c5ed8a4cd34",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        }
+      },
+      {
+        "nodeId": "verdict",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-23T12:51:55.001Z",
+        "endedAt": "2026-12-23T12:51:55.003Z",
+        "input": {
+          "id": "tool_call_d77e418f-244a-4347-b064-1c5ed8a4cd34",
+          "name": "await_checks",
+          "ok": true,
+          "content": {
+            "checksOk": false,
+            "gateOk": false,
+            "gateStatus": "SKIPPED",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n",
+            "pr": 0,
+            "skipped": true,
+            "skipReason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "output": {
+          "id": "tool_call_1466cb7d-f3e4-44fc-8646-4a5e799ee742",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_1466cb7d-f3e4-44fc-8646-4a5e799ee742",
+          "name": "verdict",
+          "ok": true,
+          "content": {
+            "merged": false,
+            "status": "pending",
+            "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-23T12:51:55.003Z",
+        "endedAt": "2026-12-23T12:51:55.004Z",
+        "input": {
+          "merged": false,
+          "status": "pending",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
+        },
+        "output": {
+          "merged": false,
+          "status": "pending",
+          "reason": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_06376c0a07c8d46c\ntirion: provider retry 1, connection lost, retrying in 2s\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 2m 31s, no tool calls, gemini-2.5-flash, session sess_06376c0a07c8d46c\nerror: Couldn't reach the provider after retrying: error sending request for url (https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent): operation timed out; gave up after 3 reconnect attempts over 91s · check your connection, then try again\n  next: retry it in the session with `tirion --resume sess_06376c0a07c8d46c`\n"
         }
       }
     ]

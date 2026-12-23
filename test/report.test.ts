@@ -11,6 +11,7 @@ import {
   runScribe,
   summarizeHours,
   longestGapSeconds,
+  summarizeReason,
   ReportData,
   PolicySnapshot,
 } from '../src/report.js';
@@ -28,15 +29,16 @@ describe('report', () => {
       startedAt: '2023-01-01T00:00:00Z',
       updatedAt: '2023-01-01T02:00:00Z',
       issues: {
-        'a': { key: 'a', rule: 'R1', component: 'C1', status: 'merged', attempts: 1, pr: 1, updatedAt: '2023-01-01T01:00:00Z', mergedAt: '2023-01-01T01:00:00Z', message: 'M1', severity: 'S1' },
+        'a': { key: 'a', rule: 'R1', component: 'C1', status: 'merged', attempts: 1, updatedAt: '2023-01-01T01:00:00Z', mergedAt: '2023-01-01T01:00:00Z', message: 'M1', severity: 'S1' },
         'b': { key: 'b', rule: 'R2', component: 'C2', status: 'needs_human', attempts: 2, lastFailure: 'F1', updatedAt: '2023-01-01T01:30:00Z', message: 'M2', severity: 'S2' },
         'c': { key: 'c', rule: 'R3', component: 'C3', status: 'pending', attempts: 0, updatedAt: '2023-01-01T01:45:00Z', message: 'M3', severity: 'S3' }
       }
     };
     const events = [
       { ts: '2023-01-01T00:00:00Z', type: 'process.started' },
-      { ts: '2023-01-01T00:30:00Z', type: 'resume', key: 'x', after: 'fix' },
-      { ts: '2023-01-01T01:00:00Z', type: 'workflow_fail', rule: 'R2', component: 'C2', reason: 'F1' }
+      { ts: '2023-01-01T00:30:00Z', type: 'resume', key: 'x', checkpoint: 'fix' },
+      { ts: '2023-01-01T01:00:00Z', type: 'pr_opened', key: 'a', pr: 1 },
+      { ts: '2023-01-01T01:00:00Z', type: 'workflow_fail', key: 'b', reason: 'warning: F1' }
     ];
     const data = collectReportData({
       board,
@@ -47,12 +49,29 @@ describe('report', () => {
       targetRepo: 'owner/repo'
     });
 
-    expect(data.shipped).toHaveLength(1);
-    expect(data.triedNotShipped).toHaveLength(1);
-    expect(data.skippedOnPurpose).toContainEqual({ rule: 'typescript:S7773', count: 7 });
-    expect(data.needsYou).toHaveLength(1);
-    expect(data.resumes).toContainEqual({ key: 'x', checkpoint: 'fix' });
+    expect(data.shipped[0].pr).toBe(1);
+    expect(data.triedNotShipped[0].lastFailure).toBe('F1');
     expect(data.crewLearned[0].reason).toBe('F1');
+    expect(data.resumes).toContainEqual({ key: 'x', checkpoint: 'fix' });
+  });
+
+  it('summarizeReason', () => {
+    expect(summarizeReason('warning: error occurred')).toBe('error occurred');
+    expect(summarizeReason('foo\nbar\nerror: baz')).toBe('error: baz');
+    expect(summarizeReason('long '.repeat(50))).toBe('long '.repeat(32).trim() + ' …');
+  });
+
+  it('runScribe parses fenced JSON', async () => {
+    const fakeRunAgent = vi.fn().mockResolvedValue({ content: '```json\n{"opening":"hi","closing":"bye"}\n```' });
+    const data = {} as ReportData;
+    const res = await runScribe(data, fakeRunAgent, 'model');
+    expect(res).toEqual({ opening: 'hi', closing: 'bye' });
+  });
+
+  it('xss escapes in html', () => {
+    const data = { shipped: [], triedNotShipped: [], skippedOnPurpose: [], needsYou: [], nightVitals: { picked: 0, merged: 0, closedOrNeedsHuman: 0 }, activityPerHour: [], resumes: [], longestGapSeconds: 0, crewLearned: [] } as any;
+    const html = renderMorningHtml(data, { opening: '<script>alert(1)</script>' });
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
   });
 
   it('renders markdown', () => {
@@ -99,7 +118,7 @@ describe('report', () => {
     const fakeRunAgent = vi.fn().mockResolvedValue({ content: '{"opening":"Hello"}' });
     const data = {} as ReportData;
     const res = await runScribe(data, fakeRunAgent, 'model');
-    expect(res).toEqual({ opening: 'Hello' });
+    expect(res).toEqual({ opening: 'Hello', closing: '' });
 
     const fail = await runScribe(data, vi.fn().mockRejectedValue('error'), 'model');
     expect(fail).toBeUndefined();

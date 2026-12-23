@@ -1,0 +1,15 @@
+Pull-the-plug test — captured terminal output (2026-12-23, Asia/Kolkata)
+
+$ NIGHT_ID=plugtest ./scripts/plug-test.sh
+Pulling the plug on PID 46733 at 2026-12-23T16:10:53+05:30
+
+# console.log of the supervisor immediately after the kill:
+supervisor: child exited code=137 at 2026-12-23T16:10:53+05:30
+
+# night.log after the supervisor restarted the shift (new pid 47966):
+[2026-12-23T10:40:58.812Z] [INFO] [Shift] starting night plugtest pid 47966
+[2026-12-23T10:40:59.934Z] [INFO] [Resume] AaKiMaq9LMAUlUmG7C8p continues after "open_pr" (finished steps not repeated)
+[2026-12-23T10:41:05.030Z] [INFO] [Gatekeeper] PR #7 checks green []; Sonar gate OK
+[2026-12-23T10:41:09.840Z] [INFO] [Gatekeeper] PR #7 MERGED
+
+PR #7 was opened before the kill and was reused after resume; no duplicate PR was created.

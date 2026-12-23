@@ -71,6 +71,34 @@ export function longestGapSeconds(events: any[]): number {
   return maxGap;
 }
 
+export function summarizeReason(value: unknown): string {
+  if (!value) return 'N/A';
+  const str = String(value);
+  const lines = str.split('\n');
+  let selected = '';
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const l = lines[i].toLowerCase();
+    if (l.includes('error')) {
+      selected = lines[i];
+      break;
+    }
+  }
+  if (!selected) {
+    for (const l of lines) {
+      if (l.trim()) {
+        selected = l;
+        break;
+      }
+    }
+  }
+  if (!selected) return 'N/A';
+  let cleaned = selected.replace(/^warning:\s*/i, '').trim();
+  if (cleaned.length > 160) {
+    cleaned = cleaned.substring(0, 160) + '…';
+  }
+  return cleaned || 'N/A';
+}
+
 export function collectReportData(input: {
   board: Board;
   events: any[];
@@ -82,10 +110,28 @@ export function collectReportData(input: {
   gateStatus?: string;
   restarts?: number;
 }): ReportData {
+  const prMap = new Map<string, number>();
+  for (const e of input.events) {
+    if ((e.type === 'pr_opened' || e.type === 'issue_merged') && e.key && e.pr) {
+      prMap.set(e.key, e.pr);
+    }
+  }
+
   const issues = Object.values(input.board.issues);
-  const shipped = issues.filter((i) => i.status === 'merged');
-  const triedNotShipped = issues.filter((i) => i.status === 'needs_human' && !i.mergedAt);
-  const needsYou = issues.filter((i) => i.status === 'needs_human');
+  const shipped = issues.filter((i) => i.status === 'merged').map(i => ({
+    ...i,
+    pr: i.pr ?? prMap.get(i.key)
+  }));
+  
+  const triedNotShipped = issues.filter((i) => i.status !== 'merged' && i.attempts > 0 && (i.lastFailure || i.status === 'needs_human')).map(i => ({
+    ...i,
+    pr: i.pr ?? prMap.get(i.key)
+  }));
+  
+  const needsYou = issues.filter((i) => i.status === 'needs_human').map(i => ({
+    ...i,
+    pr: i.pr ?? prMap.get(i.key)
+  }));
 
   let excluded: Record<string, number> = {};
   if (input.policySnapshot) {
@@ -125,7 +171,7 @@ export function collectReportData(input: {
       checkpoint: e.checkpoint ?? e.after ?? e.lastFinishedStep ?? '?' 
     }));
 
-  const crewLearned = input.events
+  const crewLearnedRaw = input.events
     .filter((e) => {
       const t = e.type;
       return t === 'workflow_fail' || t === 'policy_violation' || t === 'pr_closed' || 
@@ -133,13 +179,22 @@ export function collectReportData(input: {
              t.toLowerCase().includes('fail') || t.toLowerCase().includes('closed');
     })
     .map((e) => {
-      const reason = e.reason ?? e.lastFailure ?? e.error ?? e.message ?? '?';
-      const ruleOrComponent = e.rule ?? e.component ?? e.file;
+      const reasonRaw = e.reason ?? e.lastFailure ?? e.error ?? e.message ?? '?';
       const boardIssue = e.key ? input.board.issues[e.key] : undefined;
-      const rule = ruleOrComponent ?? boardIssue?.rule ?? '?';
+      const rule = boardIssue?.rule ?? e.rule ?? e.component ?? e.file ?? '?';
       const component = boardIssue?.component ?? '?';
-      return { rule, component, reason };
+      return { rule, component, reason: summarizeReason(reasonRaw) };
     });
+    
+  const crewLearned: { rule: string; component: string; reason: string }[] = [];
+  const seenLearned = new Set<string>();
+  for (const entry of crewLearnedRaw) {
+    const sig = `${entry.rule}|${entry.component}|${entry.reason}`;
+    if (!seenLearned.has(sig)) {
+      crewLearned.push(entry);
+      seenLearned.add(sig);
+    }
+  }
 
   return {
     nightId: input.board.nightId,
@@ -172,10 +227,10 @@ Gate Status: ${data.gateStatus || 'None'}\n\n`;
   if (prose?.opening) md += `> ${prose.opening}\n\n`;
 
   md += `## Shipped
-${data.shipped.length === 0 ? 'None' : data.shipped.map(i => `- ${i.rule} in ${i.component} (PR #${i.pr || 'N/A'})`).join('\n')}\n\n`;
+${data.shipped.length === 0 ? 'None' : data.shipped.map(i => `- ${i.rule} in ${i.component} ${i.pr ? `— PR #${i.pr}` : ''}`).join('\n')}\n\n`;
 
   md += `## Tried, not shipped
-${data.triedNotShipped.length === 0 ? 'None' : data.triedNotShipped.map(i => `- ${i.rule} in ${i.component} (Reason: ${i.lastFailure || 'N/A'})`).join('\n')}\n\n`;
+${data.triedNotShipped.length === 0 ? 'None' : data.triedNotShipped.map(i => `- ${i.rule} in ${i.component} — ${summarizeReason(i.lastFailure)}`).join('\n')}\n\n`;
 
   md += `## Skipped on purpose
 ${data.skippedOnPurpose.length === 0 ? 'None' : data.skippedOnPurpose.map(i => `- ${i.rule}: ${i.count}`).join('\n')}\n\n`;
@@ -188,7 +243,10 @@ ${data.needsYou.length === 0 ? 'None' : data.needsYou.map(i => `- ${i.rule} in $
 - Merged: ${data.nightVitals.merged}
 - Closed/Needs Human: ${data.nightVitals.closedOrNeedsHuman}
 - Restarts: ${data.restarts}
-- Longest idle gap: ${data.longestGapSeconds}s\n\n`;
+- Longest idle gap: ${data.longestGapSeconds}s
+- Resumes: ${data.resumes.length}
+${data.resumes.map(r => `- Resume: ${r.key} (${r.checkpoint})`).join('\n')}
+${data.activityPerHour.length > 0 ? `- Activity by hour: ${data.activityPerHour.map(a => `${a.hour.split('T')[1] || a.hour}:00=${a.count}`).join(', ')}` : ''}\n\n`;
 
   md += `## What the crew learned
 ${data.crewLearned.length === 0 ? 'None' : data.crewLearned.map(i => `- ${i.rule} in ${i.component}: ${i.reason}`).join('\n')}\n\n`;
@@ -206,50 +264,61 @@ export function renderMorningHtml(data: ReportData, prose?: ReportProse): string
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Night Rounds Report</title>
   <style>
-    body { font-family: sans-serif; max-width: 760px; margin: auto; padding: 1rem; }
-    .section { margin-bottom: 1.5rem; }
-    h1, h2 { color: #333; }
-    .vital { display: flex; justify-content: space-between; border-bottom: 1px solid #ccc; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #0f1720; color: #e6edf3; max-width: 820px; margin: auto; padding: 2rem; }
+    h1 { color: #7ee2b8; }
+    .section { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    h2 { color: #7ee2b8; margin-top: 0; }
+    code { font-family: monospace; }
+    .vitals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .vital-card { background: #0f1720; border: 1px solid #30363d; padding: 1rem; border-radius: 6px; text-align: center; }
+    .vital-value { font-size: 1.5rem; font-weight: bold; color: #7ee2b8; }
+    .prose { border-left: 4px solid #7ee2b8; padding-left: 1rem; font-style: italic; }
   </style>
 </head>
 <body>
-  <h1>Night Rounds — Morning Report</h1>
-  <p>Start: ${escapeHtml(data.startedAt)}, End: ${escapeHtml(data.endedAt)}, Duration: ${escapeHtml(data.duration)}</p>
+  <h1>Night Rounds — Morning Briefing</h1>
   
   ${prose?.opening ? `<blockquote class="prose">${escapeHtml(prose.opening)}</blockquote>` : ''}
 
+  <div class="vitals-grid">
+    <div class="vital-card"><div>Merged</div><div class="vital-value">${data.nightVitals.merged}</div></div>
+    <div class="vital-card"><div>Picked</div><div class="vital-value">${data.nightVitals.picked}</div></div>
+    <div class="vital-card"><div>Restarts</div><div class="vital-value">${data.restarts}</div></div>
+    <div class="vital-card"><div>Longest Gap</div><div class="vital-value">${data.longestGapSeconds}s</div></div>
+  </div>
+
   <div class="section">
     <h2>Shipped</h2>
-    ${data.shipped.length === 0 ? '<p>None</p>' : `<ul>${data.shipped.map(i => `<li>${escapeHtml(i.rule)} in ${escapeHtml(i.component)} (PR #${escapeHtml(String(i.pr || 'N/A'))})</li>`).join('')}</ul>`}
+    ${data.shipped.length === 0 ? '<p>None</p>' : `<ul>${data.shipped.map(i => `<li><code>${escapeHtml(i.rule)}</code> in <code>${escapeHtml(i.component)}</code> ${i.pr ? `— PR #${escapeHtml(String(i.pr))}` : ''}</li>`).join('')}</ul>`}
   </div>
 
   <div class="section">
     <h2>Tried, not shipped</h2>
-    ${data.triedNotShipped.length === 0 ? '<p>None</p>' : `<ul>${data.triedNotShipped.map(i => `<li>${escapeHtml(i.rule)} in ${escapeHtml(i.component)} (Reason: ${escapeHtml(i.lastFailure || 'N/A')})</li>`).join('')}</ul>`}
+    ${data.triedNotShipped.length === 0 ? '<p>None</p>' : `<ul>${data.triedNotShipped.map(i => `<li><code>${escapeHtml(i.rule)}</code> in <code>${escapeHtml(i.component)}</code> — ${escapeHtml(summarizeReason(i.lastFailure))}</li>`).join('')}</ul>`}
   </div>
 
   <div class="section">
     <h2>Skipped on purpose</h2>
-    ${data.skippedOnPurpose.length === 0 ? '<p>None</p>' : `<ul>${data.skippedOnPurpose.map(i => `<li>${escapeHtml(i.rule)}: ${escapeHtml(String(i.count))}</li>`).join('')}</ul>`}
+    ${data.skippedOnPurpose.length === 0 ? '<p>None</p>' : `<ul>${data.skippedOnPurpose.map(i => `<li><code>${escapeHtml(i.rule)}</code>: ${escapeHtml(String(i.count))}</li>`).join('')}</ul>`}
   </div>
 
   <div class="section">
     <h2>Needs you</h2>
-    ${data.needsYou.length === 0 ? '<p>None</p>' : `<ul>${data.needsYou.map(i => `<li>${escapeHtml(i.rule)} in ${escapeHtml(i.component)}</li>`).join('')}</ul>`}
+    ${data.needsYou.length === 0 ? '<p>None</p>' : `<ul>${data.needsYou.map(i => `<li><code>${escapeHtml(i.rule)}</code> in <code>${escapeHtml(i.component)}</code></li>`).join('')}</ul>`}
   </div>
 
   <div class="section">
     <h2>Night vitals</h2>
-    <p>Picked: ${escapeHtml(String(data.nightVitals.picked))}</p>
-    <p>Merged: ${escapeHtml(String(data.nightVitals.merged))}</p>
-    <p>Closed/Needs Human: ${escapeHtml(String(data.nightVitals.closedOrNeedsHuman))}</p>
-    <p>Restarts: ${escapeHtml(String(data.restarts))}</p>
-    <p>Longest idle gap: ${escapeHtml(String(data.longestGapSeconds))}s</p>
+    <p>Start: ${escapeHtml(data.startedAt)}</p>
+    <p>End: ${escapeHtml(data.endedAt)}</p>
+    <p>Duration: ${escapeHtml(data.duration)}</p>
+    <p>Resumes: ${data.resumes.length > 0 ? `<ul>${data.resumes.map(r => `<li>${escapeHtml(r.key)}: ${escapeHtml(r.checkpoint)}</li>`).join('')}</ul>` : 'None'}</p>
+    <p>Activity: ${data.activityPerHour.length > 0 ? data.activityPerHour.map(a => `${a.hour.split('T')[1] || a.hour}:00=${a.count}`).join(', ') : 'None'}</p>
   </div>
 
   <div class="section">
     <h2>What the crew learned</h2>
-    ${data.crewLearned.length === 0 ? '<p>None</p>' : `<ul>${data.crewLearned.map(i => `<li>${escapeHtml(i.rule)} in ${escapeHtml(i.component)}: ${escapeHtml(i.reason)}</li>`).join('')}</ul>`}
+    ${data.crewLearned.length === 0 ? '<p>None</p>' : `<ul>${data.crewLearned.map(i => `<li><code>${escapeHtml(i.rule)}</code> in <code>${escapeHtml(i.component)}</code>: ${escapeHtml(i.reason)}</li>`).join('')}</ul>`}
   </div>
 
   ${prose?.closing ? `<p class="prose">${escapeHtml(prose.closing)}</p>` : ''}
@@ -306,11 +375,22 @@ export async function runScribe(
     else content = String(res);
 
     if (typeof content === 'string') {
-      try {
-        return JSON.parse(content);
-      } catch {
-        return { opening: content.trim() };
+      const trimmed = content.trim();
+      const first = trimmed.indexOf('{');
+      const last = trimmed.lastIndexOf('}');
+      if (first !== -1 && last !== -1) {
+        try {
+          const jsonStr = trimmed.substring(first, last + 1);
+          const parsed = JSON.parse(jsonStr);
+          return {
+            opening: String(parsed.opening || '').substring(0, 700),
+            closing: String(parsed.closing || '').substring(0, 300)
+          };
+        } catch {
+          return { opening: trimmed.substring(0, 700) };
+        }
       }
+      return { opening: trimmed.substring(0, 700) };
     }
     return content;
   } catch (e) {

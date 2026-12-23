@@ -101,3 +101,6 @@
 {"ts":"2026-12-23T11:39:16.925Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C82","pr":12,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
 {"ts":"2026-12-23T11:39:21.688Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C82","pr":12}
 {"ts":"2026-12-23T11:39:21.692Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:40:51.719Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:42:21.734Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:43:51.746Z","type":"rate_limit","count":4}

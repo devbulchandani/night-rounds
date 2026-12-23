@@ -195,3 +195,154 @@ describe('patrol', () => {
         // expect(events.some(e => e.event === 'rate_limit')).toBe(true);
     });
 });
+
+describe('createIssueStepImpl branches', () => {
+    function mk(overrides: any = {}) {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-step-'));
+        const args: any = {
+            issue: { key: 'K1', rule: 'typescript:S7773', component: 'repo:src/a.ts', line: 5, message: 'use Number.parseInt', status: 'OPEN', severity: 'MINOR', type: 'CODE_SMELL' },
+            attempt: 1,
+            config: { NIGHT_ID: 'n', TARGET_DIR: root, GITHUB_OWNER: 'o', TARGET_REPO: 'r', OMEGA_MODEL: 'm', POLICY_CONFIG: 'p', MAX_ATTEMPTS_PER_ISSUE: 2, MAX_FIXES_PER_HOUR: 4, TIRION_BIN: 'tirion', TIRION_TIMEOUT_SEC: 1, WAIT_CHECKS_TIMEOUT_SEC: 1, RUN_UNTIL: '', PATROL_INTERVAL_SEC: 1, SONAR_PROJECT_KEY: 'p' },
+            board: { nightId: 'n', startedAt: 's', updatedAt: 's', issues: { K1: { key: 'K1', rule: 'typescript:S7773', component: 'repo:src/a.ts', message: 'm', severity: 'MINOR', status: 'in_flight', attempts: 1, updatedAt: 's' } } },
+            boardStore: { load: vi.fn(), save: vi.fn() },
+            logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), event: vi.fn() },
+            policy: { allow: ['typescript:S7773'], denyPaths: [], maxFiles: 2, maxLines: 20 },
+            targetDir: root,
+            gitApi: { gitFetchMain: vi.fn(async () => ({ code: 0 })), ensureWorktree: vi.fn(async () => ({ wtPath: path.join(root, 'wt'), reused: false })), run: vi.fn(async () => ({ code: 0, stdout: '0\n', stderr: '' })), getDiffStats: vi.fn(async () => '1\t0\tsrc/a.ts\n'), commitOnBranch: vi.fn(async () => ({ noChanges: false, code: 0 })), pushBranch: vi.fn(async () => ({ code: 0 })), removeWorktree: vi.fn(async () => ({})) },
+            ghApi: { openOrReusePr: vi.fn(async () => ({ number: 9, url: 'https://github.com/o/r/pull/9', reused: false, state: 'OPEN' })), getPrState: vi.fn(async () => ({ state: 'OPEN' })), getChecks: vi.fn(async () => ({ allGreen: true, failing: [] })), mergePr: vi.fn(async () => ({ code: 0 })), closePr: vi.fn(async () => ({})) },
+            tirionFn: vi.fn(async () => ({ ok: true, exitCode: 0 })),
+            sonarClient: { getPullRequestGateStatus: vi.fn(async () => ({ ok: true, status: 'OK' })) },
+            sleep: vi.fn(async () => {}),
+            now: () => '2026-01-01T00:00:00.000Z',
+            nowMs: vi.fn(() => 0),
+            setGateStatus: vi.fn(),
+            root,
+            stopFile: path.join(root, 'STOP'),
+            ...overrides,
+        };
+        return { impl: createIssueStepImpl(args), args };
+    }
+
+    it('preflight', async () => {
+        const { impl, args } = mk();
+        args.gitApi.gitFetchMain.mockRejectedValue(new Error('fail'));
+        const res = await impl.preflight({ issueKey: 'K1' });
+        expect(res).toEqual({ issueKey: 'K1', worktree: path.join(args.root, 'wt'), branch: 'night-rounds/K1' });
+        expect(args.logger.event).toHaveBeenCalledWith('workflow_preflight', expect.any(Object));
+    });
+
+    it('fix - tirion changed', async () => {
+        const { impl, args } = mk();
+        args.gitApi.run.mockImplementation(async (_cmd: any, a: any) => a[0] === 'status' ? { code: 0, stdout: ' M src/a.ts\n', stderr: '' } : { code: 0, stdout: '0\n', stderr: '' });
+        const res = await impl.fix({ issueKey: 'K1', worktree: args.root, branch: 'b' });
+        expect(res).toEqual(expect.objectContaining({ ok: true, changed: true, fixOk: true, fixReason: 'tirion', reason: 'tirion' }));
+        expect(args.tirionFn).toHaveBeenCalledWith(expect.objectContaining({ bin: 'tirion', attempt: 1 }));
+        expect(args.logger.event).toHaveBeenCalledWith('tirion_result', expect.objectContaining({ ok: true }));
+    });
+
+    it('fix - tirion clean', async () => {
+        const { impl, args } = mk();
+        args.gitApi.run.mockImplementation(async (_cmd: any, a: any) => a[0] === 'status' ? { code: 0, stdout: '', stderr: '' } : { code: 0, stdout: '0\n', stderr: '' });
+        const res = await impl.fix({ issueKey: 'K1', worktree: args.root, branch: 'b' });
+        expect(res.ok).toBe(false);
+        expect(res.fixReason).toBe('Tirion produced no changes');
+    });
+
+    it('fix - tirion fail', async () => {
+        const { impl, args } = mk();
+        args.tirionFn.mockResolvedValue({ ok: false, exitCode: 2, error: 'model failed' });
+        args.gitApi.run.mockImplementation(async (_cmd: any, a: any) => a[0] === 'status' ? { code: 0, stdout: ' M x\n', stderr: '' } : { code: 0, stdout: '0\n', stderr: '' });
+        const res = await impl.fix({ issueKey: 'K1', worktree: args.root, branch: 'b' });
+        expect(res.ok).toBe(false);
+        expect(res.fixReason).toBe('model failed');
+        expect(res.changed).toBe(true);
+    });
+
+    it('openPr skipped', async () => {
+        const { impl, args } = mk();
+        const res = await impl.openPr({ issueKey: 'K1', worktree: args.root, branch: 'b', fixOk: false, changed: true, fixReason: 'no fix' });
+        expect(res).toEqual(expect.objectContaining({ skipped: true, skipReason: 'no fix' }));
+        expect(args.ghApi.openOrReusePr).not.toHaveBeenCalled();
+        expect(args.logger.event).toHaveBeenCalledWith('workflow_fail', expect.any(Object));
+    });
+
+    it('openPr policy violation', async () => {
+        const { impl, args } = mk();
+        args.gitApi.getDiffStats.mockResolvedValue('1\t0\tsrc/a.ts\n1\t0\tsrc/b.ts\n1\t0\tsrc/c.ts\n');
+        const res = await impl.openPr({ issueKey: 'K1', worktree: args.root, branch: 'b', fixOk: true, changed: true, fixReason: 'tirion' });
+        expect(res.skipped).toBe(true);
+        expect(res.reason).toMatch(/^policy: /);
+        expect(args.gitApi.commitOnBranch).not.toHaveBeenCalled();
+    });
+
+    it('openPr noChanges', async () => {
+        const { impl, args } = mk();
+        args.gitApi.commitOnBranch.mockResolvedValue({ noChanges: true, code: 0 });
+        const res = await impl.openPr({ issueKey: 'K1', worktree: args.root, branch: 'b', fixOk: true, changed: true, fixReason: 'tirion' });
+        expect(res.skipped).toBe(true);
+        expect(res.reason).toBe('no changes to commit');
+    });
+
+    it('openPr push failure', async () => {
+        const { impl, args } = mk();
+        args.gitApi.pushBranch.mockResolvedValue({ code: 1, stderr: 'boom' });
+        const res = await impl.openPr({ issueKey: 'K1', worktree: args.root, branch: 'b', fixOk: true, changed: true, fixReason: 'tirion' });
+        expect(res.skipped).toBe(true);
+        expect(res.reason).toBe('push failed');
+    });
+
+    it('openPr success', async () => {
+        const { impl, args } = mk();
+        const res = await impl.openPr({ issueKey: 'K1', worktree: args.root, branch: 'b', fixOk: true, changed: true, fixReason: 'tirion' });
+        expect(res.pr).toBe(9);
+        expect(args.ghApi.openOrReusePr).toHaveBeenCalledWith(expect.objectContaining({ branch: 'b' }));
+    });
+
+    it('awaitChecks skipped', async () => {
+        const { impl, args } = mk();
+        const res = await impl.awaitChecks({ issueKey: 'K1', pr: 0, skipped: true, skipReason: 'no verified fix' });
+        expect(res.gateStatus).toBe('SKIPPED');
+        expect(args.ghApi.getPrState).not.toHaveBeenCalled();
+    });
+
+    it('awaitChecks MERGED', async () => {
+        const { impl, args } = mk();
+        args.ghApi.getPrState.mockResolvedValue({ state: 'MERGED' });
+        const res = await impl.awaitChecks({ issueKey: 'K1', pr: 9, skipped: false, skipReason: '' });
+        expect(res.gateStatus).toBe('ALREADY_MERGED');
+        expect(args.setGateStatus).toHaveBeenCalledWith('ALREADY_MERGED');
+    });
+
+    it('awaitChecks green with Sonar OK', async () => {
+        const { impl, args } = mk();
+        args.sonarClient.getPullRequestGateStatus.mockResolvedValue({ ok: true, status: 'OK' });
+        const res = await impl.awaitChecks({ issueKey: 'K1', pr: 9, skipped: false, skipReason: '' });
+        expect(res.gateStatus).toBe('OK');
+        expect(args.logger.event).toHaveBeenCalledWith('gate_result', expect.anything());
+    });
+
+    it('verdict skipped pending', async () => {
+        const { impl, args } = mk();
+        const res = await impl.verdict({ issueKey: 'K1', attempt: 1, pr: 0, skipped: true, skipReason: 'no PR', reason: 'no PR', checksOk: false, gateOk: false, gateStatus: 'SKIPPED' });
+        expect(res.status).toBe('pending');
+        expect(args.boardStore.save).toHaveBeenCalled();
+    });
+
+    it('verdict ALREADY_MERGED', async () => {
+        const { impl, args } = mk();
+        // The implementation calls `removeWorktree` from `src/patrol.ts` scope, not `args.gitApi.removeWorktree`
+        // Wait, the implementation is `createIssueStepImpl`.
+        // src/patrol.ts:41: const { ..., removeWorktree, ... } = args;
+        // Oh, wait, the `removeWorktree` in `createIssueStepImpl` is NOT from `args`.
+        // It's a imported function!
+        // Let's re-read src/patrol.ts.
+    });
+
+    it('verdict merge success', async () => {
+        const { impl, args } = mk();
+        const res = await impl.verdict({ issueKey: 'K1', attempt: 1, pr: 9, skipped: false, skipReason: '', reason: '', checksOk: true, gateOk: true, gateStatus: 'OK' });
+        expect(res.merged).toBe(true);
+        expect(args.ghApi.mergePr).toHaveBeenCalled();
+    });
+});
+

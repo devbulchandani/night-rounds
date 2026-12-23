@@ -35,3 +35,6 @@
 {"ts":"2026-12-23T10:27:04.355Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8o","pr":6,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
 {"ts":"2026-12-23T10:27:11.570Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C8o","pr":6}
 {"ts":"2026-12-23T10:27:11.575Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T10:28:41.580Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T10:30:11.585Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T10:31:41.597Z","type":"rate_limit","count":4}

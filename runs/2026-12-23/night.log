@@ -118,3 +118,10 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T11:09:12.096Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T11:10:42.106Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T11:12:12.115Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T11:13:42.126Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T11:15:12.176Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T11:16:42.229Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T11:18:14.283Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8q typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:11 — Replacing global `isNaN` with `Number.isNaN` is a safe and direct refactoring. (agent)
+[2026-12-23T11:18:14.288Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8q branch night-rounds/AaKiMaq9LMAUlUmG7C8q
+[2026-12-23T11:18:15.794Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8q
+[2026-12-23T11:18:15.802Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8q attempt 1

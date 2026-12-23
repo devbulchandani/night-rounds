@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T10:27:11.531Z",
+  "updatedAt": "2026-12-23T11:18:14.282Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -68,9 +68,9 @@
       "line": 11,
       "message": "Prefer `Number.isNaN` over `isNaN`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "in_flight",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T11:18:14.282Z"
     },
     "AaKiMaq9LMAUlUmG7C8r": {
       "key": "AaKiMaq9LMAUlUmG7C8r",

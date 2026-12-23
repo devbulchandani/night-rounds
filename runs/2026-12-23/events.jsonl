@@ -65,3 +65,8 @@
 {"ts":"2026-12-23T11:09:12.099Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T11:10:42.109Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T11:12:12.117Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:13:42.129Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:15:12.179Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:16:42.237Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T11:18:14.283Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8q","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":11,"reason":"Replacing global `isNaN` with `Number.isNaN` is a safe and direct refactoring.","source":"agent"}
+{"ts":"2026-12-23T11:18:15.794Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8q","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8q"}

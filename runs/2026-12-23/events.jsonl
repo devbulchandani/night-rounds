@@ -20,3 +20,18 @@
 {"ts":"2026-12-23T10:20:48.789Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8_","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8_"}
 {"ts":"2026-12-23T10:21:01.493Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C8_","ok":true,"changed":true,"exitCode":0}
 {"ts":"2026-12-23T10:21:08.558Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C8_","pr":4,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T10:22:37.990Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8_","pr":4,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T10:22:48.217Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C8_","pr":4}
+{"ts":"2026-12-23T10:22:51.305Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8n","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":2,"reason":"Replacing global `parseInt` with `Number.parseInt` is a safe, straightforward refactoring.","source":"agent"}
+{"ts":"2026-12-23T10:22:53.589Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8n","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8n"}
+{"ts":"2026-12-23T10:23:06.698Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C8n","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T10:23:16.143Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C8n","pr":5,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T10:24:38.698Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8n","pr":5,"checksOk":true,"gateOk":false,"gateStatus":"ERROR","failing":[]}
+{"ts":"2026-12-23T10:24:57.519Z","type":"pr_closed","key":"AaKiMaq9LMAUlUmG7C8n","pr":5,"reason":"Sonar gate ERROR"}
+{"ts":"2026-12-23T10:25:00.896Z","type":"issue_picked","key":"AaKiMaq9LMAUlUmG7C8o","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/numbers.ts","line":3,"reason":"Replacing global `isNaN` with `Number.isNaN` is a safe and direct refactoring.","source":"agent"}
+{"ts":"2026-12-23T10:25:03.034Z","type":"workflow_preflight","key":"AaKiMaq9LMAUlUmG7C8o","branch":"night-rounds/AaKiMaq9LMAUlUmG7C8o"}
+{"ts":"2026-12-23T10:25:22.829Z","type":"tirion_result","key":"AaKiMaq9LMAUlUmG7C8o","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T10:25:36.814Z","type":"pr_opened","key":"AaKiMaq9LMAUlUmG7C8o","pr":6,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T10:27:04.355Z","type":"gate_result","key":"AaKiMaq9LMAUlUmG7C8o","pr":6,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T10:27:11.570Z","type":"issue_merged","key":"AaKiMaq9LMAUlUmG7C8o","pr":6}
+{"ts":"2026-12-23T10:27:11.575Z","type":"rate_limit","count":4}

@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T10:20:46.323Z",
+  "updatedAt": "2026-12-23T10:27:11.531Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -33,8 +33,9 @@
       "message": "Prefer `Number.parseInt` over `parseInt`.",
       "severity": "MINOR",
       "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "attempts": 1,
+      "updatedAt": "2026-12-23T10:24:57.469Z",
+      "lastFailure": "Sonar gate ERROR"
     },
     "AaKiMaq9LMAUlUmG7C8o": {
       "key": "AaKiMaq9LMAUlUmG7C8o",
@@ -43,9 +44,11 @@
       "line": 3,
       "message": "Prefer `Number.isNaN` over `isNaN`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "merged",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T10:27:11.531Z",
+      "mergedAt": "2026-12-23T10:27:11.531Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C8p": {
       "key": "AaKiMaq9LMAUlUmG7C8p",
@@ -296,9 +299,11 @@
       "line": 76,
       "message": "Prefer `Number.NaN` over `NaN`.",
       "severity": "MINOR",
-      "status": "in_flight",
+      "status": "merged",
       "attempts": 1,
-      "updatedAt": "2026-12-23T10:20:46.323Z"
+      "updatedAt": "2026-12-23T10:22:48.170Z",
+      "mergedAt": "2026-12-23T10:22:48.170Z",
+      "outcome": "merged"
     },
     "AaKiMaq9LMAUlUmG7C9A": {
       "key": "AaKiMaq9LMAUlUmG7C9A",

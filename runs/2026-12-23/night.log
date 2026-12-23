@@ -66,3 +66,25 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T10:20:48.806Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8_ attempt 1
 [2026-12-23T10:21:01.492Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8_: tirion
 [2026-12-23T10:21:08.557Z] [INFO] [Gatekeeper] PR #4 opened
+[2026-12-23T10:22:37.989Z] [INFO] [Gatekeeper] PR #4 checks green []; Sonar gate OK
+[2026-12-23T10:22:48.217Z] [INFO] [Gatekeeper] PR #4 MERGED
+[2026-12-23T10:22:48.232Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8_ ok=true status=succeeded resumed=false
+[2026-12-23T10:22:51.305Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8n typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:2 — Replacing global `parseInt` with `Number.parseInt` is a safe, straightforward refactoring. (agent)
+[2026-12-23T10:22:51.310Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8n branch night-rounds/AaKiMaq9LMAUlUmG7C8n
+[2026-12-23T10:22:53.589Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8n
+[2026-12-23T10:22:53.597Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8n attempt 1
+[2026-12-23T10:23:06.698Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8n: tirion
+[2026-12-23T10:23:16.142Z] [INFO] [Gatekeeper] PR #5 opened
+[2026-12-23T10:24:38.697Z] [INFO] [Gatekeeper] PR #5 checks green []; Sonar gate ERROR
+[2026-12-23T10:24:57.519Z] [INFO] [Gatekeeper] PR #5 not merged for AaKiMaq9LMAUlUmG7C8n: Sonar gate ERROR
+[2026-12-23T10:24:57.521Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8n ok=true status=succeeded resumed=false
+[2026-12-23T10:25:00.896Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8o typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:3 — Replacing global `isNaN` with `Number.isNaN` is a safe and direct refactoring. (agent)
+[2026-12-23T10:25:00.898Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8o branch night-rounds/AaKiMaq9LMAUlUmG7C8o
+[2026-12-23T10:25:03.033Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8o
+[2026-12-23T10:25:03.043Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8o attempt 1
+[2026-12-23T10:25:22.829Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8o: tirion
+[2026-12-23T10:25:36.813Z] [INFO] [Gatekeeper] PR #6 opened
+[2026-12-23T10:27:04.355Z] [INFO] [Gatekeeper] PR #6 checks green []; Sonar gate OK
+[2026-12-23T10:27:11.571Z] [INFO] [Gatekeeper] PR #6 MERGED
+[2026-12-23T10:27:11.575Z] [INFO] [Workflow] AaKiMaq9LMAUlUmG7C8o ok=true status=succeeded resumed=false
+[2026-12-23T10:27:11.575Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)

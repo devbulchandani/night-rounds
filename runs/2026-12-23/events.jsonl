@@ -277,3 +277,6 @@
 {"ts":"2026-12-23T15:50:41.666Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
 {"ts":"2026-12-23T15:51:41.681Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
 {"ts":"2026-12-23T15:52:41.693Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
+{"ts":"2026-12-23T16:36:05.335Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
+{"ts":"2026-12-23T16:37:05.357Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}
+{"ts":"2026-12-23T16:38:05.380Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}

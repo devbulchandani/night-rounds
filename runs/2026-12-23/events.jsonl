@@ -159,3 +159,6 @@
 {"ts":"2026-12-23T12:31:58.164Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T12:33:28.207Z","type":"rate_limit","count":4}
 {"ts":"2026-12-23T12:34:58.252Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T12:36:28.287Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T12:37:58.357Z","type":"rate_limit","count":4}
+{"ts":"2026-12-23T12:39:39.001Z","type":"sonar_fetch_failed","reason":"TypeError: fetch failed"}

@@ -263,3 +263,6 @@ error: provider request failed: Google rejected request (INVALID_ARGUMENT): Func
 [2026-12-23T12:31:58.161Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T12:33:28.203Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
 [2026-12-23T12:34:58.249Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T12:36:28.284Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T12:37:58.351Z] [INFO] [Patrol] rate cap reached (4/4 merged in last hour)
+[2026-12-23T12:39:38.996Z] [ERROR] sonar fetch failed

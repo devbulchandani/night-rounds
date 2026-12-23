@@ -1,0 +1,24 @@
+{
+  "allow": [
+    "typescript:S1128",
+    "typescript:S1125",
+    "typescript:S4325",
+    "typescript:S6606",
+    "typescript:S6582",
+    "typescript:S3358",
+    "typescript:S2933",
+    "typescript:S4624",
+    "typescript:S7781",
+    "typescript:S7773"
+  ],
+  "denyPaths": [
+    "src/auth/",
+    "migrations/",
+    "infra/",
+    ".github/",
+    "package-lock.json",
+    ".env"
+  ],
+  "maxFiles": 5,
+  "maxLines": 200
+}

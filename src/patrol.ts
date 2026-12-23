@@ -1,8 +1,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { Config, loadConfig, loadPolicy } from './config.js';
-import { SonarIssue, Policy, checkDiff, parseNumstat } from './policy.js';
-import { Board, BoardStore, recordIssue, transition, isTerminal } from './board.js';
+import { SonarIssue, Policy, checkDiff, parseNumstat, shortlistIssues, summarizeExcluded, isEligible } from './policy.js';
+import { Board, BoardStore, recordIssue, transition, isTerminal, mergedInLastHour } from './board.js';
 import { NightLog, readEvents } from './log.js';
 import { gitFetchMain, ensureWorktree, commitOnBranch, getDiffStats, run, removeWorktree, ensureTargetClone, pushBranch } from './git.js';
 import { runTirionFix } from './tirion.js';
@@ -17,6 +17,8 @@ export interface ShiftDeps {
   loadPolicy?: (p: string) => Policy;
   runAgentImpl?: (agent: any, prompt: string) => Promise<any>;
   runTirion?: (opts: any) => Promise<any>;
+  runWorkflow?: any;
+  env?: NodeJS.ProcessEnv;
   gitApi?: any;
   ghApi?: any;
   sleep?: (ms: number) => Promise<void>;
@@ -81,11 +83,13 @@ export function createIssueStepImpl(args: any): IssueStepImpl {
       }
       const commit = await gitApi.commitOnBranch(worktree, issue.rule, issue.message);
       if (commit.noChanges) {
+        logger.warn(`[Gatekeeper] no changes for ${issueKey}`);
         logger.event('workflow_fail', { key: issueKey, reason: 'no changes to commit' });
         return { pr: 0, url: '', skipped: true, reason: 'no changes to commit', skipReason: 'no changes to commit' };
       }
       const push = await gitApi.pushBranch(worktree, branch);
       if (push.code !== 0) {
+        logger.warn(`[Gatekeeper] push failed for ${issueKey}: ${push.stderr}`);
         logger.event('workflow_fail', { key: issueKey, reason: 'push failed: ' + push.stderr });
         return { pr: 0, url: '', skipped: true, reason: 'push failed', skipReason: 'push failed' };
       }
@@ -128,7 +132,7 @@ export function createIssueStepImpl(args: any): IssueStepImpl {
       if (gateStatus === 'ALREADY_MERGED') {
         transition(board, issueKey, { status: 'merged', mergedAt: now(), outcome: 'merged (resumed)' }, now());
         boardStore.save(board);
-        await removeWorktree(targetDir, b.wtPath!);
+      await removeWorktree(targetDir, path.join(targetDir, '.worktrees', issueKey));
         logger.event('issue_merged', { key: issueKey, pr, resumed: true });
         return { merged: true, status: 'merged', reason: 'already merged' };
       }
@@ -137,7 +141,7 @@ export function createIssueStepImpl(args: any): IssueStepImpl {
         if (m.code === 0) {
           transition(board, issueKey, { status: 'merged', mergedAt: now(), outcome: 'merged' }, now());
           boardStore.save(board);
-          await removeWorktree(targetDir, b.wtPath!);
+          await removeWorktree(targetDir, path.join(targetDir, '.worktrees', issueKey));
           logger.event('issue_merged', { key: issueKey, pr });
           logger.info(`[Gatekeeper] PR #${pr} MERGED`);
           return { merged: true, status: 'merged', reason: 'merged' };
@@ -148,7 +152,7 @@ export function createIssueStepImpl(args: any): IssueStepImpl {
       const status = (b.attempts >= config.MAX_ATTEMPTS_PER_ISSUE || String(reason).startsWith('policy:')) ? 'needs_human' : 'pending';
       transition(board, issueKey, { status, lastFailure: reason }, now());
       boardStore.save(board);
-      await removeWorktree(targetDir, b.wtPath!);
+      await removeWorktree(targetDir, path.join(targetDir, '.worktrees', issueKey));
       logger.info(`[Gatekeeper] PR #${pr} not merged for ${issueKey}: ${reason}`);
       logger.event('pr_closed', { key: issueKey, pr, reason });
       return { merged: false, status, reason };
@@ -158,6 +162,7 @@ export function createIssueStepImpl(args: any): IssueStepImpl {
 
 export async function scoutNextIssue(input: { issues: SonarIssue[]; board: Board; policy: Policy; model: string; runAgentImpl: (agent: any, prompt: string) => Promise<any>; maxAttempts: number }): Promise<{ issueKey: string; reason: string; source: 'agent' | 'fallback' } | null> {
   const eligible = input.issues.filter((i) => {
+    if (!isEligible(i, input.policy)) return false;
     const b = input.board.issues[i.key];
     return (!b || (!isTerminal(b.status) && b.attempts < input.maxAttempts));
   }).sort((a, b) => (input.board.issues[a.key]?.attempts || 0) - (input.board.issues[b.key]?.attempts || 0) || a.key.localeCompare(b.key));
@@ -219,44 +224,81 @@ export async function runShift(config: Config, deps: ShiftDeps = {}, options: { 
   };
   await resume();
 
+  const runWorkflowFn = deps.runWorkflow ?? runIssueWorkflow;
+    
   const patrol = async () => {
-    let raw: SonarIssue[];
-    try { raw = await sonar.fetchOpenIssues(); } catch (e) {
-      logger.error('sonar fetch failed');
-      logger.event('sonar_fetch_failed', { reason: String(e) });
-      return false;
-    }
-    for (const i of raw) recordIssue(board, i, now());
-    const policy = loadPolicyFn(config.POLICY_CONFIG);
-    lastPolicySnapshot = { openTotal: raw.length, eligibleTotal: raw.length, excludedByRule: {} };
-    boardStore.save(board);
-    
-    const scout = await scoutNextIssue({ issues: raw, board, policy, model: config.OMEGA_MODEL, runAgentImpl: runAgentFn, maxAttempts: config.MAX_ATTEMPTS_PER_ISSUE });
-    if (!scout) {
-      logger.info(`[Patrol] heartbeat — no eligible issues`);
-      return false;
-    }
-    const { issueKey } = scout;
-    const bi = board.issues[issueKey];
-    transition(board, issueKey, { status: 'in_flight', attempts: (bi?.attempts || 0) + 1 }, now());
-    boardStore.save(board);
-    logger.event('issue_picked', { key: issueKey, rule: '?', reason: scout.reason, source: scout.source });
+        const nowMsVal = nowMs();
+        const untilMs = config.RUN_UNTIL ? Date.parse(config.RUN_UNTIL) : NaN;
+        const rem = Number.isFinite(untilMs) ? Math.max(1000, untilMs - nowMsVal) : 30000;
+        
+        if (mergedInLastHour(board, now()) >= config.MAX_FIXES_PER_HOUR) {
+            logger.info(`[Patrol] rate cap reached (${mergedInLastHour(board, now())}/${config.MAX_FIXES_PER_HOUR} merged in last hour)`);
+            logger.event('rate_limit', { count: mergedInLastHour(board, now()) });
+            await sleepFn(Math.min(30000, rem));
+            return false;
+        }
 
-    const impl = createIssueStepImpl({ issue: raw.find(i => i.key === issueKey), attempt: board.issues[issueKey].attempts, config, board, boardStore, logger, policy, targetDir, gitApi, ghApi, tirionFn, sonarClient: sonar, sleep: sleepFn, now, nowMs, setGateStatus: (s: string) => lastGateStatus = s, root, stopFile });
-    await runIssueWorkflow({ issueKey, attempt: board.issues[issueKey].attempts, impl, checkpointPath: path.join(nightDir, 'checkpoints', `${issueKey}.json`), model: config.OMEGA_MODEL, log: (m) => logger.info(m) });
-    
-    const data = collectReportData({ board, events: readEvents(config.NIGHT_ID, root), policySnapshot: lastPolicySnapshot, startedAt: board.startedAt, endedAt: now(), targetRepo: `${config.GITHUB_OWNER}/${config.TARGET_REPO}`, sonarProject: config.SONAR_PROJECT_KEY, gateStatus: lastGateStatus, restarts: 0 });
-    try { writeMorningReports(config.NIGHT_ID, data, undefined, root); } catch {}
-    return true;
+        let raw: SonarIssue[];
+        try { raw = await sonar.fetchOpenIssues(); } catch (e) {
+            logger.error('sonar fetch failed');
+            logger.event('sonar_fetch_failed', { reason: String(e) });
+            return false;
+        }
+        for (const i of raw) recordIssue(board, i, now());
+        const policy = loadPolicyFn(config.POLICY_CONFIG);
+        const eligible = shortlistIssues(raw, policy);
+        lastPolicySnapshot = { openTotal: raw.length, eligibleTotal: eligible.length, excludedByRule: summarizeExcluded(raw, policy) };
+        boardStore.save(board);
+        
+        const scout = await scoutNextIssue({ issues: raw, board, policy, model: config.OMEGA_MODEL, runAgentImpl: runAgentFn, maxAttempts: config.MAX_ATTEMPTS_PER_ISSUE });
+        if (!scout) {
+            logger.info(`[Patrol] heartbeat — no eligible issues`);
+            return false;
+        }
+        const { issueKey } = scout;
+        const bi = board.issues[issueKey];
+        transition(board, issueKey, { status: 'in_flight', attempts: (bi?.attempts || 0) + 1 }, now());
+        boardStore.save(board);
+        logger.info(`[Scout→Fixer] chose ${issueKey} ${bi?.rule ?? ''} in ${bi?.component ?? ''}:${bi?.line ?? ''} — ${scout.reason} (${scout.source})`);
+        logger.event('issue_picked', { key: issueKey, rule: bi?.rule, component: bi?.component, line: bi?.line, reason: scout.reason, source: scout.source });
+
+        const impl = createIssueStepImpl({ issue: raw.find(i => i.key === issueKey), attempt: board.issues[issueKey].attempts, config, board, boardStore, logger, policy, targetDir, gitApi, ghApi, tirionFn, sonarClient: sonar, sleep: sleepFn, now, nowMs, setGateStatus: (s: string) => lastGateStatus = s, root, stopFile });
+        const res = await runWorkflowFn({ issueKey, attempt: board.issues[issueKey].attempts, impl, checkpointPath: path.join(nightDir, 'checkpoints', `${issueKey}.json`), model: config.OMEGA_MODEL, log: (m: string) => logger.info(m) });
+        
+        logger.info(`[Workflow] ${issueKey} ok=${res.ok} status=${res.status} resumed=${res.resumed}` + (res.error ? ` error=${res.error}` : ''));
+        
+        if (!res.ok || board.issues[issueKey]?.status === 'in_flight') {
+            const reason = res.error ?? (res.output && res.output.error) ?? 'workflow failed';
+            const currentIssue = board.issues[issueKey];
+            const nextStatus = (currentIssue && currentIssue.attempts >= config.MAX_ATTEMPTS_PER_ISSUE) ? 'needs_human' : 'pending';
+            
+            // Only transition if verdict didn't already
+            if (board.issues[issueKey].status === 'in_flight') {
+                transition(board, issueKey, { status: nextStatus, lastFailure: reason }, now());
+                boardStore.save(board);
+            }
+            logger.warn('[Workflow] ' + issueKey + ' failed: ' + reason);
+            logger.event('workflow_fail', { key: issueKey, reason });
+        }
+        
+        return true;
   };
 
   while (!shouldStop(config, nowMs(), stopFile)) {
-    if (await patrol() && options.once) break;
-    await sleepFn(Math.min(config.PATROL_INTERVAL_SEC * 1000, 30000));
+        const didWork = await patrol();
+        if (options.once) break;
+        if (!didWork) await sleepFn(Math.min(config.PATROL_INTERVAL_SEC * 1000, 60000));
   }
-
+    
   logger.info(`[Shift] stopping`);
   logger.event('shift.stopped', { nightId: config.NIGHT_ID });
-  fs.writeFileSync(stopFile, 'stopped at ' + now() + '\n');
+    
+  const events = readEvents(config.NIGHT_ID, root);
+  const freshBoard = boardStore.load();
+  const data = collectReportData({ board: freshBoard, events, policySnapshot: lastPolicySnapshot, startedAt: freshBoard.startedAt, endedAt: now(), targetRepo: `${config.GITHUB_OWNER}/${config.TARGET_REPO}`, sonarProject: config.SONAR_PROJECT_KEY, gateStatus: lastGateStatus, restarts: Math.max(0, events.filter((e:any)=>e.type==='process.started').length-1) });
+  let prose; try { prose = await runScribe(data, runAgentFn, config.OMEGA_MODEL); } catch {}
+  try { writeMorningReports(config.NIGHT_ID, data, prose, root); } catch (e:any) { logger.warn('report write failed: ' + e.message); }
+  fs.mkdirSync(path.dirname(stopFile), { recursive: true }); fs.writeFileSync(stopFile, 'stopped at ' + now() + '\n');
+    
   return { exitCode: 0, reason: 'clean stop' };
 }

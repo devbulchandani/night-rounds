@@ -1,0 +1,8 @@
+{"ts":"2026-12-23T10:06:19.494Z","type":"process.started","pid":88203,"nightId":"dryrun2"}
+{"ts":"2026-12-23T10:06:22.471Z","type":"issue_picked","key":"AaKiLC-pPaCm4-u9FAwR","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/csv.ts","line":33,"reason":"Simple replacement of global `parseInt` with `Number.parseInt`.","source":"agent"}
+{"ts":"2026-12-23T10:06:23.624Z","type":"workflow_preflight","key":"AaKiLC-pPaCm4-u9FAwR","branch":"night-rounds/AaKiLC-pPaCm4-u9FAwR"}
+{"ts":"2026-12-23T10:06:47.962Z","type":"tirion_result","key":"AaKiLC-pPaCm4-u9FAwR","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T10:06:56.329Z","type":"pr_opened","key":"AaKiLC-pPaCm4-u9FAwR","pr":1,"reused":false,"state":"OPEN"}
+{"ts":"2026-12-23T10:08:46.362Z","type":"gate_result","key":"AaKiLC-pPaCm4-u9FAwR","pr":1,"checksOk":true,"gateOk":true,"gateStatus":"OK","failing":[]}
+{"ts":"2026-12-23T10:08:52.392Z","type":"issue_merged","key":"AaKiLC-pPaCm4-u9FAwR","pr":1}
+{"ts":"2026-12-23T10:08:52.398Z","type":"shift.stopped","nightId":"dryrun2"}

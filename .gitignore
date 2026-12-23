@@ -7,3 +7,5 @@ coverage/
 worktrees/
 *.log.tmp
 .DS_Store
+.target/
+test-logs/

@@ -1,0 +1,5 @@
+{"ts":"2026-12-23T10:16:07.121Z","type":"process.started","pid":93559,"nightId":"2026-12-23"}
+{"ts":"2026-12-23T10:16:10.173Z","type":"issue_picked","key":"AaKiLC93PaCm4-u9FAwM","rule":"typescript:S7773","component":"devbulchandani_night-rounds-demo-app:src/dates.ts","line":5,"reason":"Replacing `NaN` with `Number.NaN` is a safe and straightforward refactoring.","source":"agent"}
+{"ts":"2026-12-23T10:16:11.093Z","type":"workflow_preflight","key":"AaKiLC93PaCm4-u9FAwM","branch":"night-rounds/AaKiLC93PaCm4-u9FAwM"}
+{"ts":"2026-12-23T10:16:20.738Z","type":"tirion_result","key":"AaKiLC93PaCm4-u9FAwM","ok":true,"changed":true,"exitCode":0}
+{"ts":"2026-12-23T10:16:27.955Z","type":"pr_opened","key":"AaKiLC93PaCm4-u9FAwM","pr":2,"reused":false,"state":"OPEN"}

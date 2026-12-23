@@ -1,7 +1,7 @@
 {
   "nightId": "2026-12-23",
   "startedAt": "2026-12-23T10:16:07.122Z",
-  "updatedAt": "2026-12-23T10:16:10.172Z",
+  "updatedAt": "2026-12-23T10:20:46.323Z",
   "issues": {
     "AaKiMarALMAUlUmG7C9B": {
       "key": "AaKiMarALMAUlUmG7C9B",
@@ -296,9 +296,9 @@
       "line": 76,
       "message": "Prefer `Number.NaN` over `NaN`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "in_flight",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T10:20:46.323Z"
     },
     "AaKiMaq9LMAUlUmG7C9A": {
       "key": "AaKiMaq9LMAUlUmG7C9A",
@@ -384,9 +384,11 @@
       "line": 5,
       "message": "Prefer `Number.NaN` over `NaN`.",
       "severity": "MINOR",
-      "status": "in_flight",
+      "status": "merged",
       "attempts": 1,
-      "updatedAt": "2026-12-23T10:16:10.172Z"
+      "updatedAt": "2026-12-23T10:17:59.007Z",
+      "mergedAt": "2026-12-23T10:17:59.007Z",
+      "outcome": "merged"
     },
     "AaKiLC93PaCm4-u9FAwN": {
       "key": "AaKiLC93PaCm4-u9FAwN",
@@ -395,9 +397,11 @@
       "line": 6,
       "message": "Prefer `Number.parseInt` over `parseInt`.",
       "severity": "MINOR",
-      "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "status": "merged",
+      "attempts": 1,
+      "updatedAt": "2026-12-23T10:19:42.431Z",
+      "mergedAt": "2026-12-23T10:19:42.431Z",
+      "outcome": "merged"
     },
     "AaKiLC93PaCm4-u9FAwO": {
       "key": "AaKiLC93PaCm4-u9FAwO",
@@ -407,8 +411,9 @@
       "message": "Prefer `Number.parseInt` over `parseInt`.",
       "severity": "MINOR",
       "status": "pending",
-      "attempts": 0,
-      "updatedAt": "2026-12-23T10:16:09.118Z"
+      "attempts": 1,
+      "updatedAt": "2026-12-23T10:20:43.994Z",
+      "lastFailure": "warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)\ntirion: session sess_07bcbca895903ca7\ntool: read_slice, src/dates.ts\ntool: grep, parseInt\ntool: grep, [^N]parseInt\ntool: apply_patch, src/dates.ts\ntool: apply_patch, src/dates.ts, failed: search text was not found\ntool: read_slice, src/dates.ts\ntool: apply_patch, src/dates.ts\ntool: apply_patch, src/dates.ts, failed: search text was not found\ntool: read_slice, src/dates.ts\ntool: read_slice, src/dates.ts\ntool: resolve_edit_failure\ntool: resolve_edit_failure, failed: invalid tool arguments: unknown field `paths`, expected one of `failed_call_id`, `disposition`, `explanation`, `targets`\ntirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session\ntirion: failed after 52s, 9 tool calls, 2 failed, 1 file, gemini-2.5-flash, 126,812 input and 825 output tokens, $0.02, session sess_07bcbca895903ca7\nerror: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:invoke_deferred_tool` , position 21. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\n  next: retry it in the session with `tirion --resume sess_07bcbca895903ca7`\n"
     },
     "AaKiLC93PaCm4-u9FAwP": {
       "key": "AaKiLC93PaCm4-u9FAwP",

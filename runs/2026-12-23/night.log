@@ -5,3 +5,64 @@
 [2026-12-23T10:16:11.101Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiLC93PaCm4-u9FAwM attempt 1
 [2026-12-23T10:16:20.738Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiLC93PaCm4-u9FAwM: tirion
 [2026-12-23T10:16:27.950Z] [INFO] [Gatekeeper] PR #2 opened
+[2026-12-23T10:17:53.969Z] [INFO] [Gatekeeper] PR #2 checks green []; Sonar gate OK
+[2026-12-23T10:17:59.032Z] [INFO] [Gatekeeper] PR #2 MERGED
+[2026-12-23T10:17:59.035Z] [INFO] [Workflow] AaKiLC93PaCm4-u9FAwM ok=true status=succeeded resumed=false
+[2026-12-23T10:18:00.853Z] [INFO] [Scout→Fixer] chose AaKiLC93PaCm4-u9FAwN typescript:S7773 in devbulchandani_night-rounds-demo-app:src/dates.ts:6 — Simple, safe replacement of global `parseInt` with `Number.parseInt`. (agent)
+[2026-12-23T10:18:00.858Z] [INFO] [Fixer/Preflight] issue AaKiLC93PaCm4-u9FAwN branch night-rounds/AaKiLC93PaCm4-u9FAwN
+[2026-12-23T10:18:02.356Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiLC93PaCm4-u9FAwN
+[2026-12-23T10:18:02.365Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiLC93PaCm4-u9FAwN attempt 1
+[2026-12-23T10:18:13.757Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiLC93PaCm4-u9FAwN: tirion
+[2026-12-23T10:18:20.387Z] [INFO] [Gatekeeper] PR #3 opened
+[2026-12-23T10:19:34.655Z] [INFO] [Gatekeeper] PR #3 checks green []; Sonar gate OK
+[2026-12-23T10:19:42.477Z] [INFO] [Gatekeeper] PR #3 MERGED
+[2026-12-23T10:19:42.481Z] [INFO] [Workflow] AaKiLC93PaCm4-u9FAwN ok=true status=succeeded resumed=false
+[2026-12-23T10:19:45.866Z] [INFO] [Scout→Fixer] chose AaKiLC93PaCm4-u9FAwO typescript:S7773 in devbulchandani_night-rounds-demo-app:src/dates.ts:7 — Replacing global parseInt with Number.parseInt is a safe and straightforward refactoring. (agent)
+[2026-12-23T10:19:45.872Z] [INFO] [Fixer/Preflight] issue AaKiLC93PaCm4-u9FAwO branch night-rounds/AaKiLC93PaCm4-u9FAwO
+[2026-12-23T10:19:47.899Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiLC93PaCm4-u9FAwO
+[2026-12-23T10:19:47.908Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiLC93PaCm4-u9FAwO attempt 1
+[2026-12-23T10:20:43.987Z] [INFO] [Fixer→Gatekeeper] Tirion failed for AaKiLC93PaCm4-u9FAwO: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_07bcbca895903ca7
+tool: read_slice, src/dates.ts
+tool: grep, parseInt
+tool: grep, [^N]parseInt
+tool: apply_patch, src/dates.ts
+tool: apply_patch, src/dates.ts, failed: search text was not found
+tool: read_slice, src/dates.ts
+tool: apply_patch, src/dates.ts
+tool: apply_patch, src/dates.ts, failed: search text was not found
+tool: read_slice, src/dates.ts
+tool: read_slice, src/dates.ts
+tool: resolve_edit_failure
+tool: resolve_edit_failure, failed: invalid tool arguments: unknown field `paths`, expected one of `failed_call_id`, `disposition`, `explanation`, `targets`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 52s, 9 tool calls, 2 failed, 1 file, gemini-2.5-flash, 126,812 input and 825 output tokens, $0.02, session sess_07bcbca895903ca7
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:invoke_deferred_tool` , position 21. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_07bcbca895903ca7`
+
+[2026-12-23T10:20:43.991Z] [INFO] [Gatekeeper] skipping PR for AaKiLC93PaCm4-u9FAwO: warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_07bcbca895903ca7
+tool: read_slice, src/dates.ts
+tool: grep, parseInt
+tool: grep, [^N]parseInt
+tool: apply_patch, src/dates.ts
+tool: apply_patch, src/dates.ts, failed: search text was not found
+tool: read_slice, src/dates.ts
+tool: apply_patch, src/dates.ts
+tool: apply_patch, src/dates.ts, failed: search text was not found
+tool: read_slice, src/dates.ts
+tool: read_slice, src/dates.ts
+tool: resolve_edit_failure
+tool: resolve_edit_failure, failed: invalid tool arguments: unknown field `paths`, expected one of `failed_call_id`, `disposition`, `explanation`, `targets`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 52s, 9 tool calls, 2 failed, 1 file, gemini-2.5-flash, 126,812 input and 825 output tokens, $0.02, session sess_07bcbca895903ca7
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:invoke_deferred_tool` , position 21. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_07bcbca895903ca7`
+
+[2026-12-23T10:20:43.997Z] [INFO] [Workflow] AaKiLC93PaCm4-u9FAwO ok=true status=succeeded resumed=false
+[2026-12-23T10:20:46.324Z] [INFO] [Scout→Fixer] chose AaKiMaq9LMAUlUmG7C8_ typescript:S7773 in devbulchandani_night-rounds-demo-app:src/numbers.ts:76 — Simple replacement of global `NaN` with `Number.NaN`. (agent)
+[2026-12-23T10:20:46.328Z] [INFO] [Fixer/Preflight] issue AaKiMaq9LMAUlUmG7C8_ branch night-rounds/AaKiMaq9LMAUlUmG7C8_
+[2026-12-23T10:20:48.789Z] [INFO] worktree /Users/devbulchandani/night-shift-hackathon/night-rounds/.target/night-rounds-demo-app/.worktrees/AaKiMaq9LMAUlUmG7C8_
+[2026-12-23T10:20:48.806Z] [INFO] [Fixer→Tirion] starting headless Tirion for AaKiMaq9LMAUlUmG7C8_ attempt 1
+[2026-12-23T10:21:01.492Z] [INFO] [Fixer→Gatekeeper] Tirion ok for AaKiMaq9LMAUlUmG7C8_: tirion
+[2026-12-23T10:21:08.557Z] [INFO] [Gatekeeper] PR #4 opened

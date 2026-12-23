@@ -1,0 +1,18 @@
+warning: gemini-2.5-flash is a bundled Gemini 2.5 model that Google is retiring on 2026-10-16; switch to a Gemini 3.x model before then (provider_profiles.google.default_build_base_model)
+tirion: session sess_07bcbca895903ca7
+tool: read_slice, src/dates.ts
+tool: grep, parseInt
+tool: grep, [^N]parseInt
+tool: apply_patch, src/dates.ts
+tool: apply_patch, src/dates.ts, failed: search text was not found
+tool: read_slice, src/dates.ts
+tool: apply_patch, src/dates.ts
+tool: apply_patch, src/dates.ts, failed: search text was not found
+tool: read_slice, src/dates.ts
+tool: read_slice, src/dates.ts
+tool: resolve_edit_failure
+tool: resolve_edit_failure, failed: invalid tool arguments: unknown field `paths`, expected one of `failed_call_id`, `disposition`, `explanation`, `targets`
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 52s, 9 tool calls, 2 failed, 1 file, gemini-2.5-flash, 126,812 input and 825 output tokens, $0.02, session sess_07bcbca895903ca7
+error: provider request failed: Google rejected request (INVALID_ARGUMENT): Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:invoke_deferred_tool` , position 21. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.
+  next: retry it in the session with `tirion --resume sess_07bcbca895903ca7`
